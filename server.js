@@ -29,6 +29,18 @@ const MIME = {
 };
 
 const rooms = new Map(); // code -> room
+const STORE = path.join(ROOT, 'rooms-store.json');
+function persistRooms() {
+  try { fs.writeFileSync(STORE, JSON.stringify([...rooms.values()])); } catch (e) { console.error('persist failed', e.message); }
+}
+let persistTimer = null;
+function schedulePersist() { if (persistTimer) return; persistTimer = setTimeout(() => { persistTimer = null; persistRooms(); }, 500); }
+try {
+  if (fs.existsSync(STORE)) {
+    for (const room of JSON.parse(fs.readFileSync(STORE, 'utf8'))) rooms.set(room.code, room);
+    console.log('restored', rooms.size, 'rooms from store');
+  }
+} catch (e) { console.error('restore failed', e.message); }
 const queue = []; // {ticketId, name, at, matchedCode, playerId, host}
 let queueTimer = null;
 let soloTimer = null;
@@ -65,6 +77,7 @@ function makeRoom(hostName, fromQuickMatch) {
     startedAt: null,
   };
   rooms.set(code, room);
+  schedulePersist();
   return { room, host };
 }
 function cleanName(n) {
@@ -93,7 +106,7 @@ function publicRoom(room, forPlayerId) {
 function getPlayer(room, playerId) {
   return room.players.find((p) => p.id === playerId) || null;
 }
-function touch(room, player) {
+function touch(room, player) { schedulePersist();
   room.lastActivity = now();
   if (player) player.lastSeen = now();
 }
@@ -214,10 +227,14 @@ async function api(req, res, parts, query) {
 
     if (method === 'POST' && sub === 'join') {
       const b = await readBody(req);
+      const name = cleanName(b.name);
+      const existing = room.players.find((pl) => pl.name.toLowerCase() === name.toLowerCase());
+      if (existing) { touch(room, existing); schedulePersist(); return sendJson(res, 200, { code: room.code, playerId: existing.id, room: publicRoom(room, existing.id) }); }
       if (room.players.length >= MAX_PLAYERS) return sendJson(res, 409, { error: 'Room is full (8 players).' });
-      const p = { id: uid(), name: cleanName(b.name), seat: null, host: false, lastSeen: now(), joinedAt: now() };
+      const p = { id: uid(), name, seat: null, host: false, lastSeen: now(), joinedAt: now() };
       room.players.push(p);
       touch(room, p);
+      schedulePersist();
       return sendJson(res, 201, { code: room.code, playerId: p.id, room: publicRoom(room, p.id) });
     }
     if (method === 'GET' && sub === 'state') {
