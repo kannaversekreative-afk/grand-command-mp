@@ -221,7 +221,7 @@ export function aiThink(n) {
   // Grudges fade slowly; vindictive nations hold them for years.
   if (n.grudge) for (const b in n.grudge) { n.grudge[b] *= 1 - 0.002 * (1.6 - persona(n).vindictive); if (n.grudge[b] < 1) delete n.grudge[b]; }
   const broke = n.treasury < n.recCost * 6 || n.unrest > 70;
-  if (!wars.length && !broke && G.wars.length < 7 && G.day > 25 && R() < 0.007 * n.aggr && n.army >= 3) {
+  if (!wars.length && !broke && G.wars.length < 7 && G.day > 25 && R() < 0.007 * n.aggr * (G.wars.length >= 4 ? 0.35 : 1) && n.army >= 3) {
     const pers = persona(n);
     const cands = neighNations(n.id).filter((b) => {
       if (!NA[b].alive || allied(n.id, b) || S.NAP[n.id * N + b]) return false;

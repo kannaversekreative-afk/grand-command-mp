@@ -63,8 +63,9 @@ export function applyNapBreak(a, b) {
 }
 
 // Declaring war gets cheaper/easier each year (Nicholas, 2026-12-04):
-// every game year cuts war costs and penalties by 15%, down to a 25% floor.
-export const warCostK = () => Math.max(0.25, 1 - 0.15 * Math.floor((S.G.day || 0) / 365));
+// every game year cuts war costs and penalties by 8%, down to a 40% floor
+// (toned down same day so the world does not cascade into permanent war).
+export const warCostK = () => Math.max(0.4, 1 - 0.08 * Math.floor((S.G.day || 0) / 365));
 export const warPP = () => Math.ceil(WAR_PP * warCostK());
 
 // Why a war button is blocked, or if a confirm is needed (ally / NAP).
@@ -126,9 +127,12 @@ export function declareWar(a, b, silent, fromAlly, opts = {}) {
   S.G.wars.push(w); S.G.fdirty = true;
   // Allies auto-attack (Nicholas, 2026-12-04): when a nation is attacked,
   // its allies automatically declare war on the attacker — no dice roll,
-  // no waiting to be asked.
+  // no waiting to be asked. Escalation cap (same day): an ally already
+  // fighting two wars defends with aid, not a third front.
   for (const x of S.NA) {
     if (!x.alive || x.id === a || x.id === b) continue;
+    const xWars = S.G.wars.filter((w) => w.a === x.id || w.b === x.id).length;
+    if (xWars >= 2) continue;
     if (x.al >= 0 && x.al === S.NA[b].al && !atWar(x.id, a) && !allied(x.id, a)) {
       declareWar(x.id, a, true, b);
       if (x.id === S.G.me) S.onNews && S.onNews(`<b style="color:${x.hex}">${x.name}</b> joins the war to defend <b style="color:${S.NA[b].hex}">${S.NA[b].name}</b>!`);
