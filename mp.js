@@ -68,9 +68,7 @@ function buildOverlay() {
   .mp-row{display:flex;gap:8px}.mp-row input{flex:1;text-transform:uppercase;letter-spacing:3px;text-align:center}.mp-row button{width:auto;margin-top:0;padding:10px 16px}
   #mp-err{color:#ff8a8a;font-size:13px;min-height:16px}
   #mp-bar{position:fixed;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));z-index:55;background:rgba(16,22,32,.96);border:1px solid #3a4a5f;border-radius:12px;padding:8px 10px;color:#e8eef7;font-family:system-ui,sans-serif;font-size:12px;max-width:min(320px,72vw)}
-  #mp-bar .mp-body{display:none}
-  #mp-bar.open .mp-body{display:block}
-  #mp-toggle{background:none;border:0;color:#ffd75e;font-weight:800;cursor:pointer;font-size:12px;padding:2px 4px;letter-spacing:2px}
+  #mp-bar .mp-body{display:block}
   #mp-bar b.code{color:#ffd75e;letter-spacing:3px}
   #mp-bar .pl{margin:4px 0;line-height:1.5}
   #mp-bar .off{opacity:.45}
@@ -99,8 +97,7 @@ function buildOverlay() {
   bar.id = 'mp-bar';
   bar.addEventListener('click', (e) => {
     const id = e.target && e.target.id;
-    if (id === 'mp-toggle') bar.classList.toggle('open');
-    else if (id === 'mp-leave') leaveRoom();
+    if (id === 'mp-leave') leaveRoom();
     else if (id === 'mp-start') hostStart().catch((err) => toast(err.message));
     else if (id === 'mp-pick') openSeatPicker();
   });
@@ -124,6 +121,8 @@ function showErr(e) { const el = $('#mp-err'); if (el) el.textContent = e.messag
 function nationName(id) { return id != null && S.NA && S.NA[id] ? S.NA[id].name : '—'; }
 function renderBar() {
   const bar = $('#mp-bar'); if (!bar || !MP.room) return;
+  if (MP.room.phase === 'playing' || MP.room.phase === 'ended') { bar.classList.add('hide'); return; }
+  bar.classList.remove('hide');
   const r = MP.room;
   const players = r.players.map((p) => `<div class="${p.connected ? '' : 'off'}">${p.host ? '👑 ' : ''}${escapeHtml(p.name)} — ${p.seat != null ? escapeHtml(nationName(p.seat)) : 'picking…'}${p.id === MP.playerId ? ' (you)' : ''}</div>`).join('');
   let controls = '';
@@ -137,12 +136,12 @@ function renderBar() {
   } else if (r.phase === 'ended') {
     controls = `<div>Game over.</div>`;
   }
-  bar.innerHTML = `<button id="mp-toggle" title="Multiplayer">⚔ ${r.code}</button><div class="mp-body"><div class="pl">${players}</div>${controls}<button id="mp-leave">Leave room</button></div>`;
+  bar.innerHTML = `<div>Room <b class="code">${r.code}</b> · ${r.players.length}/8</div><div class="mp-body"><div class="pl">${players}</div>${controls}<button id="mp-leave">Leave room</button></div>`;
   // clicks handled by delegation on #mp-bar (set once in buildOverlay) so
   // re-renders never swallow a tap
 }
 function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-function showBar() { $('#mp-lobby').classList.add('hide'); $('#mp-open').classList.add('hide'); $('#mp-bar').classList.remove('hide'); renderBar(); }
+function showBar() { $('#mp-lobby').classList.add('hide'); $('#mp-open').classList.add('hide'); $('#mp-bar').classList.add('hide'); renderBar(); }
 
 // ---------------- room flows ----------------
 function enterRoom(code, playerId, room) {
