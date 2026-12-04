@@ -5,6 +5,18 @@ import { S, CELL } from './state.js';
 import { hyp, lerp, th } from './util.js';
 import { TERR_MOD } from './catalog.js';
 import { allied, atWar } from './relations.js';
+import { declareWar } from './diplomacy.js';
+
+// Auto-attack (Nicholas, 2026-12-04): ordering an army into a province held by
+// a non-allied nation declares war on the holder, so the army fights and
+// occupation flips the province as it is held. No separate war step needed.
+export function autoWar(o, pid) {
+  const p = S.P[pid]; if (!p) return;
+  const c = p.ctrl;
+  if (c == null || c < 0 || c === o || allied(o, c) || atWar(o, c)) return;
+  if (!S.NA[c] || !S.NA[c].alive) return;
+  declareWar(o, c, false, null, { reason: '— invasion' });
+}
 import { SFX } from './util.js';
 
 export function armyStr(o) { let s = 0; for (const a of S.G.armies) if (a.o === o) s += a.str; return s; }
@@ -58,9 +70,18 @@ function dijk(o, from, maxD, target, seaOnly) {
     const U = S.P[u];
     const edges = seaOnly ? [...U.sea, ...U.nb.filter((v) => S.P[v].coast || S.P[v].sea.length)] : [...U.nb, ...U.sea];
     for (const v of edges) {
-      if (!canEnter(o, v)) continue;
+      // Auto-attack routing (Nicholas, 2026-12-04): an army may path through
+      // a non-allied nation's land — entering declares war (autoWar on
+      // arrival) and the army fights for it. Hostile transit costs extra so
+      // friendly routes still win when they exist.
+      let hostile = false;
+      if (!canEnter(o, v)) {
+        const c = S.P[v].ctrl;
+        if (c == null || c < 0 || c === o || allied(o, c) || !S.NA[c] || !S.NA[c].alive) continue;
+        hostile = true;
+      }
       if (seaOnly && !(S.P[v].coast || S.P[v].sea.length)) continue;
-      const nd = d + edgeCost(u, v);
+      const nd = d + edgeCost(u, v) * (hostile ? 3 : 1);
       if (nd < dist[v]) { dist[v] = nd; prev[v] = u; push(nd, v); }
     }
   }
@@ -83,6 +104,7 @@ export function pathTo(prev, from, to) {
 }
 
 export function orderMove(a, to, seaOnly = false) {
+  autoWar(a.o, to);
   const path = findPath(a.o, a.at, to, seaOnly);
   if (!path) return false;
   if (a.path.length && a.p > 0) {
@@ -90,6 +112,7 @@ export function orderMove(a, to, seaOnly = false) {
     const np = findPath(a.o, nxt, to, seaOnly);
     a.path = np ? [nxt].concat(np) : [nxt];
   } else { a.path = path; a.p = 0; }
+  a.dest = to;
   a.fight = 0;
   return true;
 }
@@ -102,6 +125,14 @@ function armySpeed(a, sea) {
 export function moveArmies(dd) {
   const G = S.G, P = S.P;
   for (const a of G.armies) {
+    // Auto-attack march (Nicholas, 2026-12-04): an army with a destination
+    // keeps advancing to it — after winning a battle en route it re-paths
+    // instead of stopping where the fight was.
+    if (!a.path.length && a.dest != null && a.at !== a.dest) {
+      const foeHere = G.armies.some((b) => b.at === a.at && b.o !== a.o && atWar(a.o, b.o));
+      if (!foeHere) { autoWar(a.o, a.dest); const np = findPath(a.o, a.at, a.dest); if (np) { a.path = np; a.p = 0; } else a.dest = null; }
+    }
+    if (a.dest != null && a.at === a.dest) a.dest = null;
     if (!a.path.length) continue;
     const nxt = a.path[0], A = P[a.at], B = P[nxt];
     const sea = A.sea.includes(nxt);
@@ -109,6 +140,7 @@ export function moveArmies(dd) {
     a.p += armySpeed(a, sea) * dd / len;
     if (a.p >= 1) {
       a.at = nxt; a.p = 0; a.path.shift();
+      autoWar(a.o, nxt);
       if (!canEnter(a.o, nxt)) a.path = [];
       else if (G.armies.some((b) => b.at === nxt && b.o !== a.o && atWar(a.o, b.o))) a.path = [];
       if (a.o === G.me && !a.path.length && th('arr', 200)) SFX.cap();
@@ -173,7 +205,7 @@ export function combat() {
 export function occupy() {
   const G = S.G, P = S.P;
   const byP = new Map();
-  for (const a of G.armies) { if (a.path.length) continue; (byP.get(a.at) || byP.set(a.at, []).get(a.at)).push(a); }
+  for (const a of G.armies) { if (a.path.length) continue; autoWar(a.o, a.at); (byP.get(a.at) || byP.set(a.at, []).get(a.at)).push(a); }
   for (const p of P) {
     const list = byP.get(p.id) || [];
     if (!list.length) { p.prog = Math.max(0, (p.prog || 0) - 1); continue; }
