@@ -94,6 +94,12 @@ function buildOverlay() {
   document.body.appendChild(lobby);
   const bar = document.createElement('div');
   bar.id = 'mp-bar';
+  bar.addEventListener('click', (e) => {
+    const id = e.target && e.target.id;
+    if (id === 'mp-leave') leaveRoom();
+    else if (id === 'mp-start') hostStart().catch((err) => toast(err.message));
+    else if (id === 'mp-pick') openSeatPicker();
+  });
   bar.className = 'hide';
   document.body.appendChild(bar);
   const open = document.createElement('button');
@@ -128,9 +134,8 @@ function renderBar() {
     controls = `<div>Game over.</div>`;
   }
   bar.innerHTML = `<div>Room <b class="code">${r.code}</b> · ${r.players.length}/8</div><div class="pl">${players}</div>${controls}<button id="mp-leave">Leave room</button>`;
-  const st = $('#mp-start'); if (st) st.onclick = () => hostStart().catch((e) => toast(e.message));
-  const lv = $('#mp-leave'); if (lv) lv.onclick = () => leaveRoom();
-  const pk = $('#mp-pick'); if (pk) pk.onclick = () => openSeatPicker();
+  // clicks handled by delegation on #mp-bar (set once in buildOverlay) so
+  // re-renders never swallow a tap
 }
 function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function showBar() { $('#mp-lobby').classList.add('hide'); $('#mp-open').classList.add('hide'); $('#mp-bar').classList.remove('hide'); renderBar(); }
