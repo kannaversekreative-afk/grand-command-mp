@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Think Tank</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0e13;color:#e8ecf1}
+  header{padding:16px 20px;border-bottom:1px solid #1e2632;background:#0e131b;position:sticky;top:0;z-index:2}
+  h1{margin:0;font-size:20px;letter-spacing:.4px} .sub{color:#8fa3b8;font-size:13px;margin-top:2px}
+  #problem{margin:14px 20px 0;padding:14px 16px;background:#131b26;border:1px solid #243146;border-radius:12px}
+  #problem .lbl{font-size:11px;letter-spacing:1.2px;color:#7fb0e0;text-transform:uppercase}
+  #problemText{font-size:17px;margin-top:6px;line-height:1.45}
+  #solvedMeans{color:#9db4c8;font-size:14px;margin-top:6px}
+  #rounds{display:flex;gap:6px;flex-wrap:wrap;margin:12px 20px 0}
+  .r{padding:5px 10px;border:1px solid #243146;border-radius:999px;font-size:12px;color:#8fa3b8}
+  .r.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+  #feed{padding:16px 20px 110px;display:flex;flex-direction:column;gap:10px;max-width:880px;margin:0 auto}
+  .msg{background:#111824;border:1px solid #1e2632;border-radius:12px;padding:10px 14px}
+  .msg.sys{background:#0e1a12;border-color:#1d3a28;color:#b7e4c7}
+  .who{font-size:12px;color:#7fb0e0;font-weight:600} .who .role{color:#8fa3b8;font-weight:400}
+  .when{font-size:11px;color:#5b6b7d;float:right}
+  .txt{margin-top:4px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+  #solvedBox{margin:0 20px;padding:16px;background:#12241a;border:1px solid #245c38;border-radius:12px;display:none;max-width:880px}
+  #composer{position:fixed;left:0;right:0;bottom:0;background:#0e131b;border-top:1px solid #1e2632;padding:10px 20px}
+  #composer .row{max-width:880px;margin:0 auto;display:flex;gap:8px}
+  select,textarea,button{font:inherit}
+  select{background:#131b26;color:#e8ecf1;border:1px solid #243146;border-radius:8px;padding:8px}
+  textarea{flex:1;background:#131b26;color:#e8ecf1;border:1px solid #243146;border-radius:8px;padding:8px;resize:none;height:44px}
+  button{background:#1d4ed8;color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer}
+  .empty{color:#5b6b7d;text-align:center;padding:30px 0}
+</style></head>
+<body>
+<header><h1>THE THINK TANK</h1><div class="sub">One problem. Every mind in the room. Nobody leaves until it’s solved.</div></header>
+<div id="problem"><div class="lbl">The Problem</div><div id="problemText">Waiting for Nicholas to set the first problem.</div><div id="solvedMeans"></div></div>
+<div id="rounds"></div>
+<div id="solvedBox"></div>
+<div id="feed"><div class="empty">The room is quiet.</div></div>
+<div id="composer"><div class="row">
+  <select id="who"></select>
+  <textarea id="text" placeholder="Speak to the room…"></textarea>
+  <button id="send">Send</button>
+</div></div>
+<script>
+let seq = 0, members = {};
+const feed = document.getElementById('feed');
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function load(){
+  const r = await fetch('/api/state?since='+seq); const s = await r.json();
+  members = s.members;
+  const who = document.getElementById('who');
+  if (!who.options.length) Object.keys(members).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k+' — '+members[k];who.appendChild(o);});
+  document.getElementById('problemText').textContent = s.problem || 'Waiting for Nicholas to set the first problem.';
+  document.getElementById('solvedMeans').textContent = s.solvedMeans ? 'Solved means: '+s.solvedMeans : '';
+  document.getElementById('rounds').innerHTML = s.rounds.map((r,i)=>'<span class="r'+(i===s.roundIdx?' on':'')+'">'+esc(r)+'</span>').join('');
+  const sb = document.getElementById('solvedBox');
+  if (s.solved){ sb.style.display='block'; sb.innerHTML='<b>SOLVED</b><div class="txt">'+esc(s.solved)+'</div>'; } else sb.style.display='none';
+  if (s.messages.length){
+    if (seq===0) feed.innerHTML='';
+    s.messages.forEach(m=>{
+      const d=document.createElement('div'); d.className='msg'+(m.member==='room'?' sys':'');
+      d.innerHTML='<div class="who">'+esc(m.member)+' <span class="role">'+esc(m.role)+' · '+esc(m.round)+'</span><span class="when">'+new Date(m.at).toLocaleTimeString()+'</span></div><div class="txt">'+esc(m.text)+'</div>';
+      feed.appendChild(d); seq=m.seq;
+    });
+    window.scrollTo(0, document.body.scrollHeight);
+  }
+}
+document.getElementById('send').onclick = async ()=>{
+  const text = document.getElementById('text').value.trim(); if(!text) return;
+  await fetch('/api/message',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({member:document.getElementById('who').value,text})});
+  document.getElementById('text').value=''; load();
+};
+load(); setInterval(load, 3000);
+</script>
+</body></html>
