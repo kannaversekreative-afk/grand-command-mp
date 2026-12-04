@@ -4,7 +4,7 @@ import { fmtM, fmtN, SFX } from '../../util.js';
 import { econ, readyMan, activePer, reservesOf, paramilOf, powerRank, powerLabel } from '../../economy.js';
 import { recruit } from '../../military.js';
 import { SHIPS, buildShip, shipCost, portsOf, myShips, navRange } from '../../navy.js';
-import { basesOf, wingsOf, buildWing, airRange, WING_COST } from '../../airforce.js';
+import { basesOf, wingsOf, buildWing, baseTroops, airRange, WING_COST } from '../../airforce.js';
 import { launchers, buyMissiles, MISSILE_COST } from '../../missiles.js';
 import { nukeStatus, programCheck, startProgram, PROGRAM_DAYS, isNuclear, NUKE_TECH } from '../../nuclear.js';
 import { me, card, sect, btn, spark, flag, bar } from '../widgets.js';
@@ -34,7 +34,7 @@ function air() {
   const n = me(), bases = basesOf(S.G.me), wings = wingsOf(S.G.me), L = launchers(S.G.me);
   const wc = n.recCost * WING_COST, mc = n.recCost * MISSILE_COST * 2;
   return `<div class="dim sm" style="margin-bottom:8px">Planes fly up to <b>${Math.round(airRange(n))}</b> map units from an air base. Get more reach with Air Force research or by asking another country to host a base (Diplomacy › Selected country).</div>
-    ${card(bases.length ? bases.map((b) => `<div class="row">${flag(b.host)}<div style="flex:1"><b>${S.P[b.pid].name}</b><div class="sm dim">${b.host === S.G.me ? 'Home air base' : 'Hosted by ' + S.NA[b.host].name}</div></div>${btn('Show', 'showbase', b.pid, 'ghost')}</div>`).join('') : '<div class="neg">You have no working air base.</div>', `AIR BASES · ${bases.length}`)}
+    ${card(bases.length ? bases.map((b) => `<div class="row">${flag(b.host)}<div style="flex:1"><b>${S.P[b.pid].name}</b><div class="sm dim">${b.host === S.G.me ? 'Home air base' : 'Hosted by ' + S.NA[b.host].name}</div><div class="btns" style="margin-top:4px">${btn(`Wing here · ${fmtM(wc)}`, 'bwingat', b.pid, 'or')}${btn(`+8 troops here · ${fmtM(8 * n.recCost)}`, 'basetroops', b.pid, 'ghost')}</div></div>${btn('Show', 'showbase', b.pid, 'ghost')}</div>`).join('') : '<div class="neg">You have no working air base.</div>', `AIR BASES · ${bases.length}`)}
     <div class="btns" style="margin-bottom:10px">${btn('Build air base (tap a province)', 'basemode', null, 'ghost')}</div>
     ${card((wings.length ? wings.map((w) => `<div class="row" data-a="selwing" data-v="${w.id}"><span class="plane">✈</span><div style="flex:1"><b>Air wing ${w.id}</b><div class="sm dim">strength ${w.str.toFixed(1)}/${w.max} · ${w.mission ? (w.mission.type === 'support' ? 'Air support over ' : 'Striking ') + S.P[w.mission.pid].name : 'at ' + S.P[w.base].name}${w.cd ? ` · rearming ${w.cd}d` : ''}</div></div>${btn('Command', 'selwing', w.id, 'or')}</div>`).join('') : '<div class="dim">No air wings.</div>')
       + `<div class="btns" style="margin-top:8px">${btn(`Build air wing · ${fmtM(wc)}`, 'bwing', null, 'or', !bases.length)}</div>`, `AIR WINGS · ${wings.length}`)}
@@ -80,6 +80,8 @@ export const milActs = {
   bship(v) { if (buildShip(S.G.me, S.M.port, v)) SFX.buy(); else SFX.deny(); },
   port(v) { S.M.port = +v; return 'norender'; },
   bwing() { const e = buildWing(S.G.me); if (e) { toast(e); SFX.deny(); } else SFX.buy(); },
+  bwingat(v) { const e = buildWing(S.G.me, +v); if (e) { toast(e); SFX.deny(); } else SFX.buy(); },
+  basetroops(v) { const e = baseTroops(S.G.me, +v, 8); if (e) { toast(e); SFX.deny(); } else SFX.buy(); },
   bmsl() { const e = buyMissiles(S.G.me, 2); if (e) { toast(e); SFX.deny(); } else SFX.buy(); },
   nukeprog() {
     const e = startProgram(me());

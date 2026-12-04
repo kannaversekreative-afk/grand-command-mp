@@ -129,7 +129,7 @@ function finishWorld() {
     fillLeader(n);
     n.former = n.ideo === 'Liberal democracy' ? (hash(co.name + 'fg') > 0.5 ? 'Constitutional monarchy' : 'Parliamentary republic') : n.ideo === 'Constitutional monarchy' ? 'Absolute monarchy' : n.ideo === 'Democracy' ? 'Liberal democracy' : n.ideo === 'Authoritarian' ? 'Democracy' : 'Provisional government';
     n.popG = clamp(1.4 - n.gpc / 40000 + (n.free - 50) * 0.008 + (hash(co.name + 'pg') - 0.4), -1.2, 3.2);
-    n.upDiv = n.daily * 0.0125 / n.A0; n.recCost = n.upDiv * 60;
+    n.upDiv = n.daily * 0.0125 / n.A0; n.recCost = n.upDiv * 1440; // Nicholas 2026-12-04: troops are expensive — a few batches should nearly break the treasury
     return n;
   });
   for (const n of S.NA) {

@@ -117,12 +117,14 @@ export function declareWar(a, b, silent, fromAlly, opts = {}) {
   S.OP[a * N + b] -= 60; S.OP[b * N + a] -= 60;
   const w = { a, b, start: S.G.day, s: 0, bat: 0, cas: { a: 0, b: 0 }, cool: 0, landing: null, atk: a, def: b, called: typeof fromAlly === 'number' ? fromAlly : fromAlly || null };
   S.G.wars.push(w); S.G.fdirty = true;
-  // Defender's allies may be called (not the attacker's).
+  // Allies auto-attack (Nicholas, 2026-12-04): when a nation is attacked,
+  // its allies automatically declare war on the attacker — no dice roll,
+  // no waiting to be asked.
   for (const x of S.NA) {
     if (!x.alive || x.id === a || x.id === b) continue;
     if (x.al >= 0 && x.al === S.NA[b].al && !atWar(x.id, a) && !allied(x.id, a)) {
-      if (x.id === S.G.me) { if (S.G.day > 3) S.G.events.push({ type: 'call', ally: b, foe: a }); }
-      else if (S.R() < 0.4) declareWar(x.id, a, true, b);
+      declareWar(x.id, a, true, b);
+      if (x.id === S.G.me) S.onNews && S.onNews(`<b style="color:${x.hex}">${x.name}</b> joins the war to defend <b style="color:${S.NA[b].hex}">${S.NA[b].name}</b>!`);
     }
   }
   if (opts.reason) S.onNews && S.onNews(`<b style="color:${S.NA[a].hex}">${S.NA[a].name}</b> declared war on <b style="color:${S.NA[b].hex}">${S.NA[b].name}</b> ${opts.reason}!`);

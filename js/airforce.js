@@ -85,11 +85,25 @@ export function spawnWing(o, base, str) {
   const w = { id: S.G.wid++, o, base, str, max: str, x: p.cx, y: p.cy, mission: null, cd: 0 };
   S.G.wings.push(w); return w;
 }
-export function buildWing(o) {
-  const n = S.NA[o], b = basesOf(o)[0];
-  if (!b) return 'You have no air base.';
+export function buildWing(o, pid) {
+  const n = S.NA[o];
+  const b = pid != null ? basesOf(o).find((x) => x.pid === pid) : basesOf(o)[0];
+  if (!b) return 'You have no air base there.';
   const cost = n.recCost * WING_COST * (ZERO ? Z.wingK : 1);
   n.treasury -= cost; spawnWing(o, b.pid, 6); return null;
+}
+
+// Buy troops at an air base (Nicholas, 2026-12-04): the troops are raised
+// in the country the base sits in and stationed at the base province.
+export function baseTroops(o, pid, str = 8) {
+  const n = S.NA[o];
+  if (!basesOf(o).some((x) => x.pid === pid)) return 'You have no air base there.';
+  const cost = str * n.recCost * devK(n);
+  if (n.treasury < cost) return 'Not enough money.';
+  n.treasury -= cost;
+  const ex = S.G.armies.find((a) => a.o === o && a.at === pid && !a.path.length);
+  if (ex) ex.str += str; else S.G.armies.push({ id: S.G.aid++, o, str, at: pid, path: [], p: 0, fight: 0 });
+  return null;
 }
 export const wingsOf = (o) => S.G.wings.filter((w) => w.o === o);
 

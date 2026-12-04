@@ -1332,7 +1332,7 @@ function guestMoveLoop(nowMs) {
   const dt = Math.min(0.1, (nowMs - lastMoveT) / 1000);
   lastMoveT = nowMs;
   if (!MP.playing || MP.isHost || !S.G || S.G.phase !== 'play' || MP.hostPaused) return;
-  const dd = dt * (S.G.speed || 1) / 3;
+  const dd = dt * (S.G.speed || 1) / 8; // Nicholas 2026-12-04: time runs slower (1 day ≈ 8s at 1x)
   // Missiles come from the host's movement packets; simulating impacts
   // locally would show ghost damage the next snapshot has to undo.
   moveArmies(dd); moveShips(dd); moveWings(dd);

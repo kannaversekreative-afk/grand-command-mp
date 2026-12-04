@@ -192,6 +192,20 @@ export function combat() {
       a.fight = 1;
     }
   }
+  // Port garrisons (Nicholas, 2026-12-04): ports hold a standing defense
+  // force. Attackers at a port province take garrison fire every tick;
+  // the garrison does not need a field army present to fight.
+  for (const [pid, list] of byP) {
+    const p = P[pid];
+    if (!p.port) continue;
+    const garr = 35 + (p.fort || 0) * 10;
+    for (const a of list) {
+      if (!atWar(a.o, p.ctrl) || allied(a.o, p.ctrl)) continue;
+      const dm = garr * 0.10 * (0.75 + R() * 0.5);
+      dmg.set(a, (dmg.get(a) || 0) + dm);
+      a.fight = 1;
+    }
+  }
   for (const [b, d] of dmg) {
     const lost = Math.min(b.str, d); b.str -= d; NA[b.o].casualties += lost;
     for (const w of G.wars) { if (w.a === b.o) w.cas.a += lost; if (w.b === b.o) w.cas.b += lost; }
@@ -214,7 +228,9 @@ export function occupy() {
     const hostile = os.filter((o) => atWar(o, p.ctrl) && !os.some((x) => allied(x, p.ctrl)));
     if (hostile.length && !friendlyCtrl) {
       const who = hostile.sort((a, b) => list.filter((x) => x.o === b).reduce((s, x) => s + x.str, 0) - list.filter((x) => x.o === a).reduce((s, x) => s + x.str, 0))[0];
-      if (!list.some((a) => a.o !== who && atWar(a.o, who))) {
+      const whoStr = list.filter((x) => x.o === who).reduce((s, x) => s + x.str, 0);
+      const garr = p.port ? 35 + (p.fort || 0) * 10 : 0; // port garrison must be beaten to take the province
+      if (whoStr > garr && !list.some((a) => a.o !== who && atWar(a.o, who))) {
         p.prog = (p.prog || 0) + 1; p.progBy = who;
         if (p.prog >= 3) { setCtrl(p, allied(who, p.owner) ? p.owner : who); p.prog = 0; }
       }

@@ -134,12 +134,14 @@ export function econ(n) {
   let san = 0;
   if (SAN) for (let i = 0; i < N; i++) if (SAN[i * N + n.id]) san += Math.min(0.12, Math.sqrt(Math.max(1, NA[i].gdp)) / 800);
   let trade = 0;
-  if (S.TRD) for (let i = 0; i < N; i++) if (S.TRD[n.id * N + i]) trade += 0.015;
+  // Trade agreements give a straight % income boost (Nicholas, 2026-12-04):
+  // +5% per agreement, up to +30%.
+  if (S.TRD) for (let i = 0; i < N; i++) if (S.TRD[n.id * N + i]) trade += 0.05;
   const band = unrestBand(n.unrest).i;
   const unF = 1 - n.unrest * 0.003 - (band >= 2 ? 0.1 : 0);
   n.taxBase = inc * n.gi * unF * (1 - Math.min(0.35, san));
-  n.tradeD = inc * taxF(n, n.tax) * n.gi * unF * Math.min(0.12, trade) * (1 - Math.min(0.35, san));
-  n.incD = inc * taxF(n, n.tax) * n.gi * unF * (1 + (n.mod ? n.mod.inc : 0) + (pm.inc || 0) + Math.min(0.12, trade)) * (1 - Math.min(0.35, san));
+  n.tradeD = inc * taxF(n, n.tax) * n.gi * unF * Math.min(0.30, trade) * (1 - Math.min(0.35, san));
+  n.incD = inc * taxF(n, n.tax) * n.gi * unF * (1 + (n.mod ? n.mod.inc : 0) + (pm.inc || 0) + Math.min(0.30, trade)) * (1 - Math.min(0.35, san));
   let army = 0; if (G) for (const a of G.armies) if (a.o === n.id) army += a.str;
   n.army = army;
   const c = costsFor(n, n);
