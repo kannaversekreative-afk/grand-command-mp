@@ -2,7 +2,7 @@
 import { S } from '../state.js';
 import { $, SFX } from '../util.js';
 import { WAR_PP } from '../catalog.js';
-import { declareWar, makePeace, formAlliance, warOf, warCheck, evalPeace } from '../diplomacy.js';
+import { declareWar, makePeace, formAlliance, warOf, warCheck, evalPeace, warPP } from '../diplomacy.js';
 import { recruit, spawn } from '../military.js';
 import { SHIPS, loadArmy, unloadShip } from '../navy.js';
 import { orderWing, recallWing, buildAirBase } from '../airforce.js';
@@ -126,13 +126,13 @@ function evButton(v) {
   if (e.type === 'aid') return;
   if (e.type === 'warc' && v !== 'yes') S.G.pendingWar = null;
   if (e.type === 'warc' && v === 'yes') {
-    if (!spend(me(), WAR_PP)) { toast('Not enough political power.'); return; }
+    if (!spend(me(), warPP())) { toast('Not enough political power.'); return; }
     declareWar(G.me, e.target, false, null, { betray: e.kind === 'ally', brokeNap: e.kind === 'nap' });
     afterWarDeclared();
   }
   if (e.type === 'nuke' && v === 'yes') { SFX.explode(); launchNuke(G.me, e.target); return; }
   if (e.type === 'story') { const [h, g] = storyPick(e, v); toast(h, g); checkEvents(); hudUpdate(); return; }
-  if (e.type === 'call' && v === 'yes') { me().pp = Math.max(0, me().pp - WAR_PP); declareWar(G.me, e.foe, false, e.ally); }
+  if (e.type === 'call' && v === 'yes') { me().pp = Math.max(0, me().pp - warPP()); declareWar(G.me, e.foe, false, e.ally); }
   if (e.type === 'demand' && v === 'yes') makePeace(G.me, e.ai, e.dem);
   if (e.type === 'white' && v === 'yes') makePeace(G.me, e.ai, []);
   if (e.type === 'ally' && v === 'yes') formAlliance(G.me, e.from);
@@ -145,10 +145,10 @@ function tryWar(t) {
   const chk = warCheck(S.G.me, t);
   if (!chk.ok) { toast(chk.reason); SFX.deny(); S.G.pendingWar = null; return; }
   if (chk.confirm) {
-    S.M = { id: 'ev', tab: null, ev: { title: chk.confirm === 'ally' ? 'Attack an ally?' : 'Break a pact?', html: `<div class="confirm">${chk.reason}</div><div class="dim">This costs ${WAR_PP} political power.</div>`, btns: [['yes', chk.confirm === 'ally' ? 'Betray and declare war' : 'Break the pact and declare war', 'rd'], ['no', 'Cancel']], e: { type: 'warc', target: t, kind: chk.confirm } } };
+    S.M = { id: 'ev', tab: null, ev: { title: chk.confirm === 'ally' ? 'Attack an ally?' : 'Break a pact?', html: `<div class="confirm">${chk.reason}</div><div class="dim">This costs ${warPP()} political power.</div>`, btns: [['yes', chk.confirm === 'ally' ? 'Betray and declare war' : 'Break the pact and declare war', 'rd'], ['no', 'Cancel']], e: { type: 'warc', target: t, kind: chk.confirm } } };
     S.G.mpause = true; renderModal(); return;
   }
-  spend(me(), WAR_PP); declareWar(S.G.me, t); closeModal(); afterWarDeclared(); hudUpdate();
+  spend(me(), warPP()); declareWar(S.G.me, t); closeModal(); afterWarDeclared(); hudUpdate();
 }
 function askNuke() {
   const t = dipTarget();

@@ -62,15 +62,20 @@ export function applyNapBreak(a, b) {
   S.onNews && S.onNews(`<b style="color:${S.NA[a].hex}">${S.NA[a].name}</b> broke a non-aggression pact with <b style="color:${S.NA[b].hex}">${S.NA[b].name}</b>`);
 }
 
+// Declaring war gets cheaper/easier each year (Nicholas, 2026-12-04):
+// every game year cuts war costs and penalties by 15%, down to a 25% floor.
+export const warCostK = () => Math.max(0.25, 1 - 0.15 * Math.floor((S.G.day || 0) / 365));
+export const warPP = () => Math.ceil(WAR_PP * warCostK());
+
 // Why a war button is blocked, or if a confirm is needed (ally / NAP).
 export function warCheck(me, target) {
   if (me === target) return { ok: false, already: false, reason: "That's your own country." };
   if (!S.NA[target] || !S.NA[target].alive) return { ok: false, reason: 'That nation no longer exists.' };
   if (atWar(me, target)) return { ok: false, already: true, reason: 'You are already at war.' };
-  const n = S.NA[me], rate = Math.max(0.1, ppRate(n));
-  if (n.pp < WAR_PP) {
-    const days = Math.ceil((WAR_PP - n.pp) / rate);
-    return { ok: false, shortPP: true, reason: `Need ${WAR_PP} PP, you have ${Math.floor(n.pp)}. Earn more in about ${days} day${days === 1 ? '' : 's'}.` };
+  const n = S.NA[me], rate = Math.max(0.1, ppRate(n)), need = warPP();
+  if (n.pp < need) {
+    const days = Math.ceil((need - n.pp) / rate);
+    return { ok: false, shortPP: true, reason: `Need ${need} PP, you have ${Math.floor(n.pp)}. Earn more in about ${days} day${days === 1 ? '' : 's'}.` };
   }
   if (allied(me, target)) {
     return { ok: true, confirm: 'ally', reason: `Attack your ally ${S.NA[target].name}? This leaves the alliance, angers the world, and raises unrest.` };
@@ -90,12 +95,12 @@ export function warSupport(a, b) {
 }
 export const JUSTIFY_DAYS = 20, JUSTIFY_PP = 20;
 export function startJustify(a, b) {
-  const n = S.NA[a];
+  const n = S.NA[a], k = warCostK(), pp = Math.ceil(JUSTIFY_PP * k);
   if (n.justify[b]) return 'Already justified.';
   if (S.G.justify.some((j) => j.a === a && j.b === b)) return 'Already being justified.';
-  if (n.pp < JUSTIFY_PP) return `Needs ${JUSTIFY_PP} PP.`;
-  n.pp -= JUSTIFY_PP;
-  S.G.justify.push({ a, b, day: S.G.day + JUSTIFY_DAYS });
+  if (n.pp < pp) return `Needs ${pp} PP.`;
+  n.pp -= pp;
+  S.G.justify.push({ a, b, day: S.G.day + Math.ceil(JUSTIFY_DAYS * k) });
   return null;
 }
 
@@ -103,7 +108,7 @@ export function declareWar(a, b, silent, fromAlly, opts = {}) {
   if (a === b || atWar(a, b) || !S.NA[a].alive || !S.NA[b].alive) return false;
   // Unjustified wars anger the public and the world.
   const A = S.NA[a];
-  if (A.justify && !A.justify[b] && !fromAlly && !opts.reason) { A.unrest = Math.min(100, A.unrest + (A.gov === 'dem' ? 8 : 3)); for (let i = 0; i < S.N; i++) if (i !== b) S.OP[i * S.N + a] -= 4; }
+  if (A.justify && !A.justify[b] && !fromAlly && !opts.reason) { const k = warCostK(); A.unrest = Math.min(100, A.unrest + (A.gov === 'dem' ? 8 : 3) * k); for (let i = 0; i < S.N; i++) if (i !== b) S.OP[i * S.N + a] -= 4 * k; }
   if (A.justify) delete A.justify[b];
   if (allied(a, b)) {
     if (!opts.betray) return false;
