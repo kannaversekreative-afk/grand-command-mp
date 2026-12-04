@@ -12,6 +12,29 @@ import { nextTech, startTech, techCost } from './research.js';
 import { neighNations } from './map.js';
 import { buildShip, orderShip, loadArmy, unloadShip, carrierStrike, portsOf, SHIPS, myShips } from './navy.js';
 
+// ---- Human-like AI (Nicholas, 2026-12-04) ----
+// Each nation gets a personality from its id: how cautious, opportunistic,
+// vindictive and loyal it is. Nations remember attacks (grudges), cut their
+// losses when a war is going badly, pick on distracted neighbours, and stop
+// spending when broke — the way people actually play.
+export function persona(n) {
+  if (n._persona) return n._persona;
+  const h = (x) => { const v = Math.sin(n.id * 127.1 + x * 311.7) * 43758.5453; return v - Math.floor(v); };
+  n._persona = {
+    caution: 0.5 + h(1),          // 0.5..1.5 — strength ratio demanded before attacking
+    opportunism: h(2),            // 0..1 — loves hitting distracted neighbours
+    vindictive: h(3),             // 0..1 — how long grudges burn
+    loyalty: h(4),                // 0..1 — reluctance to betray / eagerness to help allies
+    pride: h(5),                  // 0..1 — refuses humiliating peace longer
+  };
+  return n._persona;
+}
+export function grudgeOf(n, b) { return (n.grudge && n.grudge[b]) || 0; }
+export function addGrudge(n, b, amt) {
+  if (!n.grudge) n.grudge = {};
+  n.grudge[b] = Math.min(100, (n.grudge[b] || 0) + amt * (0.5 + persona(n).vindictive));
+}
+
 export function aiWar(w) {
   const G = S.G, P = S.P, NA = S.NA, R = S.R;
   if (w.a === G.me || w.b === G.me) {
@@ -29,13 +52,28 @@ export function aiWar(w) {
   }
   const age = G.day - w.start; if (age < 20) return;
   const sa = w.s, win = sa >= 0 ? w.a : w.b, lose = sa >= 0 ? w.b : w.a, sc = Math.abs(sa);
+  // Self-preservation: a nation getting crushed sues for peace and accepts
+  // the winner's terms instead of fighting to annihilation. Pride delays
+  // it; a grudge against the winner delays it more.
+  const loserN = NA[lose], lp = persona(loserN);
+  const loserRatio = armyStr(lose) / Math.max(1, armyStr(win));
+  const crushed = sc >= 30 || loserRatio < 0.45 || loserN.treasury < 0;
+  if (crushed && age > 30 + lp.pride * 60 + grudgeOf(loserN, win) * 0.5 && R() < 0.25) {
+    const dem = P.filter((p) => p.owner === lose && p.ctrl === win).sort((a, b) => demandCost(b) - demandCost(a));
+    let tot = 0; const pick = [];
+    for (const p of dem) { const c = demandCost(p); if (tot + c <= sc) { pick.push(p.id); tot += c; } }
+    makePeace(win, lose, pick); return;
+  }
   if (sc >= 40 && R() < 0.12) {
     const dem = P.filter((p) => p.owner === lose && p.ctrl === win).sort((a, b) => demandCost(b) - demandCost(a));
     let tot = 0; const pick = [];
     for (const p of dem) { const c = demandCost(p); if (tot + c <= sc) { pick.push(p.id); tot += c; } }
     makePeace(win, lose, pick); return;
   }
-  if ((age > 160 && R() < 0.08) || (age > 60 && sc < 10 && R() < 0.04)) makePeace(w.a, w.b, []);
+  // War exhaustion: heavy casualties make both sides settle sooner.
+  const cas = (w.cas ? w.cas.a + w.cas.b : 0);
+  const tired = cas > 60 ? 2.2 : cas > 30 ? 1.5 : 1;
+  if ((age > 160 && R() < 0.08 * tired) || (age > 60 && sc < 10 && R() < 0.04 * tired)) makePeace(w.a, w.b, []);
 }
 
 export function aiArmies(n, wars) {
@@ -180,7 +218,11 @@ export function aiThink(n) {
       if (k >= 1) recruit(n.id, best.id, k);
     }
   }
-  if (!wars.length && G.wars.length < 7 && G.day > 25 && R() < 0.007 * n.aggr && n.army >= 3) {
+  // Grudges fade slowly; vindictive nations hold them for years.
+  if (n.grudge) for (const b in n.grudge) { n.grudge[b] *= 1 - 0.002 * (1.6 - persona(n).vindictive); if (n.grudge[b] < 1) delete n.grudge[b]; }
+  const broke = n.treasury < n.recCost * 6 || n.unrest > 70;
+  if (!wars.length && !broke && G.wars.length < 7 && G.day > 25 && R() < 0.007 * n.aggr && n.army >= 3) {
+    const pers = persona(n);
     const cands = neighNations(n.id).filter((b) => {
       if (!NA[b].alive || allied(n.id, b) || S.NAP[n.id * N + b]) return false;
       // Nuclear deterrence: almost nobody attacks a nuclear power.
@@ -192,12 +234,18 @@ export function aiThink(n) {
     for (const b of cands) {
       const mine = armyStr(n.id), theirs = armyStr(b) + alliesStr(b);
       const r = mine / Math.max(1, theirs);
-      if (r > 1.5 && r * (1 - S.OP[n.id * N + b] / 200) > bs) { bs = r * (1 - S.OP[n.id * N + b] / 200); best = b; }
+      // Cautious nations demand a bigger edge; opportunists strike targets
+      // already busy fighting someone else; grudges tip close calls.
+      const need = 1.5 * pers.caution;
+      const distracted = G.wars.some((w) => w.a === b || w.b === b) ? 1 + pers.opportunism * 0.8 : 1;
+      const grudgeBoost = 1 + grudgeOf(n, b) / 120;
+      const score = r * distracted * grudgeBoost * (1 - S.OP[n.id * N + b] / 200);
+      if (r > need / distracted && score > bs) { bs = score; best = b; }
     }
     if (best >= 0) declareWar(n.id, best);
   }
-  // Very rare mid-game betrayal of an ally.
-  if (n.al >= 0 && G.day > 100 && R() < 0.002 && n.army >= 8) {
+  // Very rare mid-game betrayal of an ally — loyal nations almost never do.
+  if (n.al >= 0 && G.day > 100 && R() < 0.002 * (1.2 - persona(n).loyalty) && n.army >= 8) {
     const mates = [...S.ALS[n.al].members].filter((m) => m !== n.id && NA[m].alive && m !== G.me);
     if (mates.length) {
       const b = mates[(R() * mates.length) | 0];

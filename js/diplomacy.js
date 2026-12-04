@@ -106,6 +106,8 @@ export function startJustify(a, b) {
 
 export function declareWar(a, b, silent, fromAlly, opts = {}) {
   if (a === b || atWar(a, b) || !S.NA[a].alive || !S.NA[b].alive) return false;
+  // Nations remember who attacked them (grudges drive AI revenge).
+  const BN = S.NA[b]; BN.grudge = BN.grudge || {}; BN.grudge[a] = Math.min(100, (BN.grudge[a] || 0) + 30);
   // Unjustified wars anger the public and the world.
   const A = S.NA[a];
   if (A.justify && !A.justify[b] && !fromAlly && !opts.reason) { const k = warCostK(); A.unrest = Math.min(100, A.unrest + (A.gov === 'dem' ? 8 : 3) * k); for (let i = 0; i < S.N; i++) if (i !== b) S.OP[i * S.N + a] -= 4 * k; }

@@ -152,6 +152,7 @@ export function fxHit(pid, big) { S.fxList.push({ pid, t: 0, big: big ? 1 : 0 })
 
 export function setCtrl(p, who) {
   const prev = p.ctrl, G = S.G, NA = S.NA, me = G.me;
+  if (p.owner !== who && NA[p.owner]) { const O = NA[p.owner]; O.grudge = O.grudge || {}; O.grudge[who] = Math.min(100, (O.grudge[who] || 0) + 8); }
   p.ctrl = who; p.occ = p.owner !== who ? 1 : 0;
   if (p.owner !== who) p.unrest = Math.max(p.unrest || 0, 45);
   else p.unrest = Math.max(0, (p.unrest || 0) * 0.4);
