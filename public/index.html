@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Grand Command Multiplayer</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="map"></canvas>
+
+<div id="topbar" class="hidden">
+  <div class="tb-left">
+    <strong>GRAND COMMAND</strong>
+    <span id="roomInfo"></span>
+    <span id="clock"></span>
+  </div>
+  <div class="tb-right" id="speedCtl"></div>
+</div>
+
+<div id="lobby">
+  <div class="card">
+    <h1>GRAND COMMAND</h1>
+    <p class="sub">Multiplayer world strategy — 173 nations, one shared world.<br>Declare war, trade, ally. One nuclear launch ends everything.</p>
+    <label>Your name <input id="pname" maxlength="24" placeholder="Commander"></label>
+    <button id="btnQuick" class="primary">⚡ Quick Match — find me a game</button>
+    <div id="queueBox" class="hidden">
+      <div class="spin">🌍</div>
+      <p id="queueText">Searching…</p>
+      <button id="btnLeaveQueue">Leave queue</button>
+    </div>
+    <button id="btnCreate">Create private room (room code)</button>
+    <div class="joinrow">
+      <input id="joincode" maxlength="6" placeholder="ROOM CODE">
+      <button id="btnJoin">Join</button>
+    </div>
+    <button id="btnPractice">Solo practice (play as USA)</button>
+    <p id="lobbyErr" class="err"></p>
+    <p class="hint">Create a room, share the 6-letter code, up to 8 players pick countries in the same world.</p>
+  </div>
+</div>
+
+<div id="pickbar" class="hidden">
+  <span>👑 Tap a country on the map to take command of it.</span>
+  <input id="pickSearch" placeholder="Search country…">
+  <div id="pickResults"></div>
+</div>
+
+<aside id="panel" class="hidden">
+  <button id="panelClose">✕</button>
+  <div id="panelBody"></div>
+</aside>
+
+<div id="inbox" class="hidden"></div>
+
+<div id="log" class="hidden">
+  <div id="logHead">World events</div>
+  <div id="logBody"></div>
+</div>
+
+<div id="ended" class="hidden">
+  <div class="card"><h1>☢️ THE WORLD HAS ENDED</h1><p id="endReason"></p><button class="primary" onclick="location.reload()">New game</button></div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
