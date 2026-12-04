@@ -130,18 +130,43 @@ function pickCountryAt(sx, sy) {
   for (const c of DATA.countries) { const d = (c.x - wx) ** 2 + (c.y - wy) ** 2; if (d < bd) { bd = d; best = c.id; } }
   return bd < (60 / cam.s) ** 2 ? best : null;
 }
-canvas.addEventListener('pointerdown', e => { dragging = { x: e.clientX, y: e.clientY, moved: false }; canvas.setPointerCapture(e.pointerId); });
+// touch + mouse: tap to select, drag to pan, pinch or wheel to zoom
+const pointers = new Map(); let pinchDist = 0;
+function zoomAt(f, cx, cy) {
+  const [wx, wy] = s2w(cx, cy);
+  cam.s = Math.max(0.03, Math.min(4, cam.s * f));
+  const [nx, ny] = s2w(cx, cy); cam.x += wx - nx; cam.y += wy - ny; draw();
+}
+canvas.addEventListener('pointerdown', e => {
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 1) dragging = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false };
+  if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinchDist = Math.hypot(a.x - b.x, a.y - b.y); if (dragging) dragging.moved = true; }
+});
 canvas.addEventListener('pointermove', e => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (pinchDist > 0) zoomAt(d / pinchDist, (a.x + b.x) / 2, (a.y + b.y) / 2);
+    pinchDist = d; return;
+  }
   if (!dragging) return;
-  const dx = e.clientX - dragging.x, dy = e.clientY - dragging.y;
-  if (Math.abs(dx) + Math.abs(dy) > 4) dragging.moved = true;
-  if (dragging.moved) { cam.x -= dx / cam.s; cam.y -= dy / cam.s; dragging.x = e.clientX; dragging.y = e.clientY; draw(); }
+  if (Math.hypot(e.clientX - dragging.sx, e.clientY - dragging.sy) > 10) dragging.moved = true;
+  if (dragging.moved) { cam.x -= (e.clientX - dragging.x) / cam.s; cam.y -= (e.clientY - dragging.y) / cam.s; dragging.x = e.clientX; dragging.y = e.clientY; draw(); }
 });
-canvas.addEventListener('pointerup', e => {
-  if (dragging && !dragging.moved) { const id = pickCountryAt(e.clientX, e.clientY); if (id != null) { selected = id; render(); } }
-  dragging = null;
-});
-canvas.addEventListener('wheel', e => { e.preventDefault(); cam.s = Math.max(0.05, Math.min(3, cam.s * (e.deltaY < 0 ? 1.15 : 0.87))); draw(); }, { passive: false });
+function endPointer(e) {
+  const wasTap = dragging && !dragging.moved && pointers.size === 1;
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinchDist = 0;
+  if (wasTap) { const id = pickCountryAt(e.clientX, e.clientY); if (id != null) { selected = id; render(); } }
+  if (pointers.size === 0) dragging = null;
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 0.87, e.clientX, e.clientY); }, { passive: false });
+window.zoomBtn = f => zoomAt(f, innerWidth / 2, innerHeight / 2);
+window.resetCam = () => { fitCam(); draw(); };
 
 // ---------- render UI ----------
 function render() {
@@ -224,8 +249,13 @@ window.act = act;
 
 // ---------- boot ----------
 (async () => {
-  DATA = await (await fetch('/data/countries.json')).json();
-  fitCam(); resize();
+  for (let i = 0; ; i++) {
+    try { DATA = await (await fetch('/data/countries.json')).json(); break; }
+    catch (e) { if (i > 4) { document.querySelector('#lobbyErr').textContent = 'Map data failed to load — check connection and reload.'; return; } await new Promise(r => setTimeout(r, 800)); }
+  }
+  fitCam(); resize(); requestAnimationFrame(() => { resize(); draw(); }); setTimeout(() => { fitCam(); draw(); }, 350);
+  addEventListener('orientationchange', () => setTimeout(() => { resize(); draw(); }, 250));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) draw(); });
   const saved = JSON.parse(localStorage.getItem('gcmp') || 'null');
   if (saved) {
     try { const s = await api(`/api/rooms/${saved.code}/state?playerId=${saved.playerId}`); if (s.you) { code = saved.code; playerId = saved.playerId; state = s; $('#lobby').classList.add('hidden'); $('#topbar').classList.remove('hidden'); $('#log').classList.remove('hidden'); pollTimer = setInterval(poll, 1200); render(); } } catch (e) { /* room gone */ }

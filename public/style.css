@@ -46,3 +46,5 @@
 #logBody .d{color:#6d84a3;margin-right:6px}
 #toast{position:fixed;bottom:180px;left:50%;transform:translateX(-50%);background:#5a1420;border:1px solid #a33;color:#fff;padding:10px 16px;border-radius:8px;z-index:30;font-size:13px;max-width:92vw;text-align:center}
 @media(max-width:640px){#log{display:none}#panel{top:auto;bottom:10px;max-height:52vh}#inbox{top:48px}}
+
+#zoomCtl{position:fixed;right:10px;bottom:170px;z-index:6;display:flex;flex-direction:column;gap:6px}#zoomCtl button{width:44px;height:44px;border-radius:10px;border:1px solid #274a75;background:#0d1a2eee;color:#fff;font-size:20px;cursor:pointer}
