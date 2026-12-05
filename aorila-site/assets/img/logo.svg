@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Aorila house logo">
+  <!-- Roof: thick 38px lines, measured from the reference image -->
+  <g fill="none" stroke="#000000" stroke-width="38" stroke-linejoin="miter" stroke-linecap="square">
+    <polyline points="107,460 500,125 893,460"/>
+    <polyline points="166,480 500,200 834,480"/>
+    <!-- Roof end-cap diagonals: vertical cap bottom to body corner -->
+    <polyline points="100,550 166,480"/>
+    <polyline points="900,550 834,480"/>
+  </g>
+  <!-- Body, base, door, and roof end-cap verticals: thinner 24px lines -->
+  <g fill="none" stroke="#000000" stroke-width="24" stroke-linejoin="miter" stroke-linecap="square">
+    <line x1="100" y1="460" x2="100" y2="550"/>
+    <line x1="900" y1="460" x2="900" y2="550"/>
+    <line x1="166" y1="480" x2="166" y2="866"/>
+    <line x1="834" y1="480" x2="834" y2="866"/>
+    <line x1="166" y1="866" x2="834" y2="866"/>
+    <path d="M416 866 L416 633 L583 633 L583 866"/>
+  </g>
+</svg>
