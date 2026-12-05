@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calabi — A hedge fund, not a trading desk</title>
+<meta name="description" content="Calabi is a hedge-fund-style investment business built on concentrated, high-conviction positions underwritten across their full window, with primary-source research depth.">
+<style>
+:root{
+  --bg:#0b0f16; --bg2:#10161f; --panel:#121a26; --line:#223048;
+  --ink:#e8ecf2; --muted:#9aa7ba; --faint:#6b7a90;
+  --accent:#c8a45c; --accent2:#8fa8c8;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;background:rgba(11,15,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.wordmark{font-family:var(--serif);font-size:24px;letter-spacing:.34em;color:var(--ink)}
+.wordmark span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;margin-left:30px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+nav a:hover{color:var(--accent)}
+.hero{padding:110px 0 70px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0d1320 0%,var(--bg) 100%)}
+.eyebrow{text-transform:uppercase;letter-spacing:.3em;font-size:12px;color:var(--accent);margin-bottom:22px}
+h1{font-family:var(--serif);font-weight:normal;font-size:54px;line-height:1.12;max-width:780px;margin-bottom:24px}
+.hero p{font-size:19px;color:var(--muted);max-width:640px}
+.hero .rule{width:64px;height:2px;background:var(--accent);margin:34px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);margin-top:54px;background:var(--panel)}
+.metric{padding:26px 24px;border-right:1px solid var(--line)}
+.metric:last-child{border-right:none}
+.metric .n{font-family:var(--serif);font-size:30px;color:var(--accent);line-height:1.1}
+.metric .l{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:8px}
+section{padding:84px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:16px}
+.sec-num{font-family:var(--serif);color:var(--accent);font-size:15px;letter-spacing:.2em}
+h2{font-family:var(--serif);font-weight:normal;font-size:34px}
+.lead{color:var(--muted);font-size:17px;max-width:720px;margin-bottom:40px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);padding:30px 28px}
+.card h3{font-family:var(--serif);font-weight:normal;font-size:20px;margin-bottom:10px;color:var(--ink)}
+.card p{font-size:15px;color:var(--muted)}
+.card .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:240px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.row h3{font-family:var(--serif);font-weight:normal;font-size:19px}
+.row p{color:var(--muted);font-size:15.5px;max-width:640px}
+.quote{font-family:var(--serif);font-size:26px;line-height:1.45;max-width:800px;color:var(--ink)}
+.quote em{color:var(--accent);font-style:normal}
+.contact-box{background:var(--panel);border:1px solid var(--line);padding:40px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.contact-box h3{font-family:var(--serif);font-weight:normal;font-size:24px;margin-bottom:8px}
+.contact-box p{color:var(--muted);font-size:15px;max-width:520px}
+.btn{display:inline-block;padding:14px 30px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.btn:hover{background:var(--accent);color:#0b0f16}
+footer{padding:44px 0 56px;color:var(--faint);font-size:13px}
+footer .disc{max-width:820px;line-height:1.7;margin-top:18px}
+footer .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+@media(max-width:820px){
+  .metrics{grid-template-columns:1fr 1fr}.metric{border-bottom:1px solid var(--line)}
+  .grid3,.grid2{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:8px}
+  h1{font-size:38px}nav{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="wordmark">CAL<span>A</span>BI</div>
+    <nav>
+      <a href="#approach">Approach</a>
+      <a href="#research">Research</a>
+      <a href="#principles">Principles</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Calabi &middot; An Aorila Company</div>
+    <h1>A hedge fund, not a trading desk.</h1>
+    <p>Concentrated, high-conviction positions underwritten across their full window — tomorrow&rsquo;s move, the event, and everything after, accounted for before entry.</p>
+    <div class="rule"></div>
+    <p style="font-size:15px;color:var(--faint)">We do not chase noise. We underwrite outcomes.</p>
+    <div class="metrics">
+      <div class="metric"><div class="n">Full-window</div><div class="l">Underwriting, every position</div></div>
+      <div class="metric"><div class="n">Primary</div><div class="l">Sources only — filings, not headlines</div></div>
+      <div class="metric"><div class="n">50-year</div><div class="l">Research archive horizon</div></div>
+      <div class="metric"><div class="n">Concentrated</div><div class="l">High conviction over churn</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="approach">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Approach</h2></div>
+    <p class="lead">Every position is underwritten across its whole window before a dollar moves. The entry is the last step of the analysis, not the first.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="tag">Full-window underwriting</div>
+        <h3>The whole path, priced in advance</h3>
+        <p>Tomorrow&rsquo;s move, the next day&rsquo;s, the event itself, and what follows — each branch is mapped before entry, with sizing and actions decided for every outcome.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Invalidation, not noise</div>
+        <h3>Stops mark a broken thesis</h3>
+        <p>Daily volatility never triggers an exit. A position closes when the thesis is invalidated — when the facts that justified it stop being true.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Primary-source depth</div>
+        <h3>Filings before opinions</h3>
+        <p>10-Ks, 10-Qs, 8-Ks, Form 4s, 13Fs, S-1s, and small raises — read at the source, in full, before any conclusion is drawn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Research edge</h2></div>
+    <p class="lead">The edge is depth: reading what others skim, and connecting what others read in isolation.</p>
+    <div class="rows">
+      <div class="row">
+        <h3>Chain-reading</h3>
+        <p>Capital expenditure and supply chains read as one system — a chip order in one filing is a revenue event in another, quarters before either is priced.</p>
+      </div>
+      <div class="row">
+        <h3>Structure alongside financials</h3>
+        <p>Political and social structure read next to the numbers: who decides, who benefits, who is exposed — because markets are made of people before they are made of prices.</p>
+      </div>
+      <div class="row">
+        <h3>Event-driven analysis</h3>
+        <p>Decisions, approvals, prints, and unlocks are modeled as branching events with dated triggers — never as surprises.</p>
+      </div>
+      <div class="row">
+        <h3>A 50-year archive</h3>
+        <p>Every thesis, source, and prediction is filed and scored against outcomes. The archive compounds; memory does not.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Principles</h2></div>
+    <p class="quote">Strategic by default. Fast only when it matters — <em>big wins, big losses, major events.</em> Every position states its worst case before it states its hope.</p>
+    <div class="grid2" style="margin-top:44px">
+      <div class="card">
+        <div class="tag">Discipline</div>
+        <h3>Worst case, stated up front</h3>
+        <p>Every proposal names the full-window path, the branch actions, and the accepted worst-case loss before entry is approved.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Tempo</div>
+        <h3>Positions ride to review</h3>
+        <p>Positions are reviewed on a fixed weekly cadence against their thesis — not against the day&rsquo;s tape. Conviction is a schedule, not a mood.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Contact</h2></div>
+    <div class="contact-box">
+      <div>
+        <h3>Investor relations</h3>
+        <p>Calabi does not solicit investment through this site. For institutional inquiries, contact via Aorila.</p>
+      </div>
+      <a class="btn" href="https://aorila.com">Contact via Aorila</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="wordmark" style="font-size:18px">CAL<span>A</span>BI</div>
+      <div>An Aorila company &middot; Est. 2026</div>
+    </div>
+    <p class="disc">This site is for informational purposes only and does not constitute investment advice, an offer, or a solicitation to buy or sell any security. Nothing here is a recommendation or a promise of any outcome. Investing involves risk, including possible loss of principal. Calabi makes no representation regarding future results.</p>
+  </div>
+</footer>
+</body>
+</html>
