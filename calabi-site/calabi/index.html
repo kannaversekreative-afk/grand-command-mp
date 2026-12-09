@@ -36,9 +36,24 @@
   .ed.on{border-color:#111;color:#111}
   button{width:100%;background:#000;color:#fff;border:none;padding:13px;font-size:13px;letter-spacing:.03em;cursor:pointer}
   .acc{margin-top:20px;border-top:1px solid #ececea}
-  .acc div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #ececea;font-size:13px;color:#222}
+  .acc .accrow{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #ececea;font-size:13px;color:#222}
   .acc span:last-child{color:#999}
+  .acc .body{display:none;padding:0 0 12px;font-size:12.5px;line-height:1.55;color:#555;border-bottom:1px solid #ececea}
+  .acc .body.open{display:block}
+  .acc .chev{transition:transform .15s}
+  .accrow.open .chev{transform:rotate(180deg)}
+  .accrow{cursor:pointer}
+  .sw{cursor:pointer}
+  .sw.on{box-shadow:0 0 0 2px #fff,0 0 0 4px #111}
+  .ed{cursor:pointer}
+  .bagnote{display:none;margin-top:9px;font-size:12px;color:#555;text-align:center}
+  .bagnote.show{display:block}
   @media (max-width:640px){
+    header{flex-wrap:wrap}
+    nav.open{flex-basis:100%;order:3;flex-direction:column;align-items:flex-start;gap:0;padding-top:8px}
+    nav.open a{display:block;padding:10px 2px;font-size:14px;border-top:1px solid #ececea;width:100%}
+    nav.open a.logo{border-top:none;padding:0}
+    .burger{cursor:pointer;padding:4px}
     header{padding:13px 18px}
     .burger{display:block}
     nav a{display:none}
@@ -61,8 +76,8 @@
 <body>
 <div class="bar">Complimentary U.S. shipping on orders of $95 or more. <u>Shop now</u></div>
 <header>
-  <span class="burger">☰</span>
-  <nav>
+  <span class="burger" id="burger" role="button" aria-label="Menu">☰</span>
+  <nav id="mainnav">
     <a class="logo" href="/calabi/">calabi<span>.us</span></a>
     <a href="#">Shop</a><a href="#">New Arrivals</a><a href="#">Sales</a><a href="#">Journal</a>
   </nav>
@@ -75,23 +90,36 @@
     <h1>Calabi</h1>
     <div class="price">$149</div>
     <p class="desc">A small voice companion that clips on and goes anywhere. Press, talk, and Calabi answers — no screen, no phone in your hand, just a friendly face and a clear voice.</p>
-    <div class="label">Product Color: White</div>
+    <div class="label" id="colorlabel">Product Color: White</div>
     <div class="sub">Color</div>
     <div class="swatches">
-      <span class="sw" style="background:#fff;border:2px solid #111"></span>
-      <span class="sw" style="background:#111"></span>
-      <span class="sw" style="background:#7fb3d5"></span>
+      <span class="sw on" data-color="White" style="background:#fff;border:1px solid #ddd"></span>
+      <span class="sw" data-color="Black" style="background:#111"></span>
+      <span class="sw" data-color="Blue" style="background:#7fb3d5"></span>
     </div>
     <div class="row"><span class="label">Edition</span><span class="compare">Compare</span></div>
     <div class="editions"><span class="ed on">Calabi</span><span class="ed">Calabi+</span></div>
-    <button>Add to Bag</button>
+    <button id="addbag">Add to Bag</button>
+    <div class="bagnote" id="bagnote">Ordering opens soon — Calabi is in testing.</div>
     <div class="acc">
-      <div><span>Check Availability</span><span>⌄</span></div>
-      <div><span>What's in the Box</span><span>⌄</span></div>
-      <div><span>Specs &amp; Care</span><span>⌄</span></div>
-      <div><span>Shipping &amp; Returns</span><span>⌄</span></div>
+      <div class="accrow"><span>Check Availability</span><span class="chev">⌄</span></div>
+      <div class="body">Calabi is in testing right now. Ordering opens soon.</div>
+      <div class="accrow"><span>What's in the Box</span><span class="chev">⌄</span></div>
+      <div class="body">Details coming soon.</div>
+      <div class="accrow"><span>Specs &amp; Care</span><span class="chev">⌄</span></div>
+      <div class="body">Details coming soon.</div>
+      <div class="accrow"><span>Shipping &amp; Returns</span><span class="chev">⌄</span></div>
+      <div class="body">Details coming soon.</div>
     </div>
   </div>
 </main>
+
+<script>
+document.getElementById('burger').addEventListener('click',function(){document.getElementById('mainnav').classList.toggle('open');});
+document.querySelectorAll('.sw').forEach(function(el){el.addEventListener('click',function(){document.querySelectorAll('.sw').forEach(function(x){x.classList.remove('on');});el.classList.add('on');document.getElementById('colorlabel').textContent='Product Color: '+el.getAttribute('data-color');});});
+document.querySelectorAll('.ed').forEach(function(el){el.addEventListener('click',function(){document.querySelectorAll('.ed').forEach(function(x){x.classList.remove('on');});el.classList.add('on');});});
+document.getElementById('addbag').addEventListener('click',function(){document.getElementById('bagnote').classList.toggle('show');});
+document.querySelectorAll('.accrow').forEach(function(el){el.addEventListener('click',function(){el.classList.toggle('open');var b=el.nextElementSibling;if(b&&b.classList.contains('body')){b.classList.toggle('open');}});});
+</script>
 </body>
 </html>
