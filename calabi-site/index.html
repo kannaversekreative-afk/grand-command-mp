@@ -109,6 +109,9 @@ footer a{color:#424245;text-decoration:none;margin-left:0}
 </button>
 </div>
 <nav class="menu" id="menu">
+<button id="menuclose" aria-label="Close menu" style="position:absolute;top:18px;right:22px;background:none;border:0;font-size:26px;cursor:pointer;color:#1d1d1f">✕</button>
+<script>document.getElementById('menuclose').addEventListener('click',function(){document.getElementById('menu').classList.remove('open')});</script>
+
 <a href="/">Home</a>
 
 <a href="/calabi/build/">Build yours now</a>
