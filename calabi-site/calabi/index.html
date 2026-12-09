@@ -71,6 +71,15 @@
     button{padding:13px;font-size:13.5px;border-radius:2px}
     .acc div{padding:12px 0}
   }
+
+.site-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #ececea;position:relative;background:#fff}
+.header-actions{display:flex;align-items:center;gap:16px}
+.cart-link{display:flex;align-items:center}
+.burger{background:none;border:none;cursor:pointer;padding:4px;display:flex}
+.menu{display:none;position:absolute;top:100%;right:0;background:#fff;border:1px solid #ececea;border-top:none;min-width:200px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.menu.open{display:block}
+.menu a{display:block;padding:14px 18px;font-size:15px;color:#111;text-decoration:none;border-bottom:1px solid #f3f3f1}
+.menu a:last-child{border-bottom:none}
 </style>
 </head>
 <body>
@@ -123,5 +132,13 @@ document.querySelectorAll('#swatches .sw').forEach(function(s){s.addEventListene
   document.getElementById('prodimg').src = s.getAttribute('data-img');
   document.getElementById('colorlabel').textContent = 'Product Color: ' + s.getAttribute('data-color');
 });});
-</script></body>
+</script>
+<script>
+document.getElementById('burger').addEventListener('click',function(){
+  var m=document.getElementById('menu');
+  var open=m.classList.toggle('open');
+  this.setAttribute('aria-expanded',open?'true':'false');
+});
+</script>
+</body>
 </html>
