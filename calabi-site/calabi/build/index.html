@@ -14,7 +14,7 @@
   .progress-wrap{padding:18px 20px 10px;border-bottom:1px solid #ececea}
   .progress-meta{display:flex;justify-content:space-between;font-size:12px;color:#777;margin-bottom:8px}
   .progress-track{height:3px;background:#ececea}
-  .progress-fill{height:100%;width:20%;background:#111;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+  .progress-fill{height:100%;width:16.6%;background:#111;transition:width .35s cubic-bezier(.2,.8,.2,1)}
   .wrap{display:flex;flex-wrap:wrap;max-width:1100px;margin:0 auto}
   .stage{flex:1 1 380px;min-width:300px;aspect-ratio:1/1;overflow:hidden;background:#f3f3f1;position:relative}
   .stage img{width:100%;height:100%;object-fit:cover;transform:scale(1.28);display:block}
@@ -51,7 +51,7 @@
 <div class="bar">Complimentary U.S. shipping on orders of $95 or more.</div>
 <header><a class="logo" href="/">calabi<span>.us</span></a><a href="/calabi/" style="font-size:13px;color:#222;text-decoration:none">Back to Calabi</a></header>
 <div class="progress-wrap">
-  <div class="progress-meta"><span id="stepname">Color</span><span id="stepcount">Step 1 of 5</span></div>
+  <div class="progress-meta"><span id="stepname">Color</span><span id="stepcount">Step 1 of 6</span></div>
   <div class="progress-track"><div class="progress-fill" id="fill"></div></div>
 </div>
 <div class="wrap">
@@ -70,6 +70,25 @@
       </div>
     </section>
 
+    <section class="step" data-name="Name">
+      <p class="kicker">Make it yours</p>
+      <h1>Name your Calabi.</h1>
+      <p class="lede">Give yours a name. Calabi will answer to it.</p>
+      <input type="text" id="calname" maxlength="24" placeholder="e.g. Sunny" autocomplete="off">
+    </section>
+
+    <section class="step" data-name="Face">
+      <p class="kicker">Give it a personality</p>
+      <h1>Pick its face.</h1>
+      <p class="lede">The expression yours wakes up with every day.</p>
+      <div class="options" id="faceopts">
+        <button class="option" data-face="Happy" aria-pressed="true"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#fff" stroke="#ddd"/><circle cx="12" cy="14" r="1.8" fill="#111"/><circle cx="22" cy="14" r="1.8" fill="#111"/><path d="M11 20 Q17 26 23 20" stroke="#111" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg><span class="option-name">Happy</span><span class="option-note">Cheerful and upbeat</span></button>
+        <button class="option" data-face="Excited" aria-pressed="false"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#fff" stroke="#ddd"/><circle cx="12" cy="13" r="2.4" fill="#111"/><circle cx="22" cy="13" r="2.4" fill="#111"/><path d="M10 19 Q17 28 24 19 Z" fill="#111"/></svg><span class="option-name">Excited</span><span class="option-note">Big energy, always ready</span></button>
+        <button class="option" data-face="Calm" aria-pressed="false"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#fff" stroke="#ddd"/><circle cx="12" cy="14" r="1.6" fill="#111"/><circle cx="22" cy="14" r="1.6" fill="#111"/><path d="M13 21 Q17 23.5 21 21" stroke="#111" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg><span class="option-name">Calm</span><span class="option-note">Relaxed and easygoing</span></button>
+        <button class="option" data-face="Sleepy" aria-pressed="false"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#fff" stroke="#ddd"/><path d="M9.5 14 Q12 16 14.5 14" stroke="#111" fill="none" stroke-width="1.8" stroke-linecap="round"/><path d="M19.5 14 Q22 16 24.5 14" stroke="#111" fill="none" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="22" r="2" fill="none" stroke="#111" stroke-width="1.6"/></svg><span class="option-name">Sleepy</span><span class="option-note">Cozy and laid-back</span></button>
+      </div>
+    </section>
+
     <section class="step" data-name="Carry">
       <p class="kicker">How it travels with you</p>
       <h1>Pick how you carry it.</h1>
@@ -82,22 +101,13 @@
       </div>
     </section>
 
-    <section class="step" data-name="Name">
-      <p class="kicker">Make it yours</p>
-      <h1>Name your Calabi.</h1>
-      <p class="lede">Give yours a name. Calabi will answer to it.</p>
-      <input type="text" id="calname" maxlength="24" placeholder="e.g. Sunny" autocomplete="off">
-    </section>
-
-    <section class="step" data-name="What it does">
-      <p class="kicker">Choose what yours does best</p>
-      <h1>What is yours for?</h1>
-      <p class="lede">Every Calabi can do all of it — pick where yours starts.</p>
-      <div class="options" id="modeopts">
-        <button class="option" data-mode="Friend" aria-pressed="true"><span class="option-name">Friend</span><span class="option-note">Talk, joke, and keep you company</span></button>
-        <button class="option" data-mode="Homework helper" aria-pressed="false"><span class="option-name">Homework helper</span><span class="option-note">Explains anything, step by step</span></button>
-        <button class="option" data-mode="Assistant" aria-pressed="false"><span class="option-name">Assistant</span><span class="option-note">Answers, reminders, get things done</span></button>
-        <button class="option" data-mode="Everything" aria-pressed="false"><span class="option-name">Everything</span><span class="option-note">Friend, helper, and assistant in one</span></button>
+    <section class="step" data-name="Phone case">
+      <p class="kicker">One more thing</p>
+      <h1>Add the phone case?</h1>
+      <p class="lede">Your Calabi sits on the back of your phone and charges from it — so it never needs charging.</p>
+      <div class="options" id="caseopts">
+        <button class="option" data-case="Yes" aria-pressed="false"><span class="option-name">Yes, add the case</span><span class="option-note">Never charge your Calabi · +$19.99</span></button>
+        <button class="option" data-case="No" aria-pressed="true"><span class="option-name">No case</span><span class="option-note">Just my Calabi</span></button>
       </div>
     </section>
 
@@ -106,12 +116,13 @@
       <h1>Your Calabi is ready.</h1>
       <div class="summary">
         <div><span>Color</span><b id="sum-color">White</b></div>
-        <div><span>Carry</span><b id="sum-carry">Keyring</b></div>
         <div><span>Name</span><b id="sum-name">Calabi</b></div>
-        <div><span>Starts as</span><b id="sum-mode">Friend</b></div>
+        <div><span>Face</span><b id="sum-face">Happy</b></div>
+        <div><span>Carry</span><b id="sum-carry">Keyring</b></div>
+        <div><span>Phone case</span><b id="sum-case">No</b></div>
       </div>
-      <div class="price">$49.99</div>
-      <p class="sub">$10 refundable deposit today. $39.99 due when your Calabi&reg; ships.</p>
+      <div class="price" id="total">$49.99</div>
+      <p class="sub" id="depositline">$10 refundable deposit today. $39.99 due when your Calabi&reg; ships.</p>
       <div class="nav"><button class="next" id="preorder">Preorder my Calabi</button></div>
       <p class="done-note" id="donenote">Your build is saved. Deposit checkout opens with the preorder — we will email you the moment it is ready.</p>
     </section>
@@ -124,7 +135,7 @@
 </div>
 <script>
 var steps=[].slice.call(document.querySelectorAll('.step'));
-var cur=0, build={color:'White',carry:'Keyring',name:'',mode:'Friend'};
+var cur=0, build={color:'White',name:'',face:'Happy',carry:'Keyring',phonecase:'No'};
 function show(i){
   cur=i;
   steps.forEach(function(s,j){s.classList.toggle('active',j===i)});
@@ -135,9 +146,13 @@ function show(i){
   document.getElementById('stepnav').style.display=i===steps.length-1?'none':'flex';
   if(i===steps.length-1){
     document.getElementById('sum-color').textContent=build.color;
-    document.getElementById('sum-carry').textContent=build.carry;
     document.getElementById('sum-name').textContent=build.name||'Calabi';
-    document.getElementById('sum-mode').textContent=build.mode;
+    document.getElementById('sum-face').textContent=build.face;
+    document.getElementById('sum-carry').textContent=build.carry;
+    document.getElementById('sum-case').textContent=build.phonecase;
+    var total = build.phonecase==='Yes' ? 69.98 : 49.99;
+    document.getElementById('total').textContent='$'+total.toFixed(2);
+    document.getElementById('depositline').textContent='$10 refundable deposit today. $'+(total-10).toFixed(2)+' due when your Calabi ships.';
   }
 }
 document.getElementById('nextbtn').addEventListener('click',function(){if(cur<steps.length-1)show(cur+1)});
@@ -155,7 +170,8 @@ pick('coloropts',function(o){
   document.getElementById('stagetag').textContent=(build.color==='White'?'Base model':'Your build')+' · '+build.color;
 });
 pick('carryopts',function(o){build.carry=o.getAttribute('data-carry')});
-pick('modeopts',function(o){build.mode=o.getAttribute('data-mode')});
+pick('faceopts',function(o){build.face=o.getAttribute('data-face')});
+pick('caseopts',function(o){build.phonecase=o.getAttribute('data-case')});
 document.getElementById('calname').addEventListener('input',function(e){build.name=e.target.value.trim()});
 document.getElementById('preorder').addEventListener('click',function(){
   try{localStorage.setItem('calabi-build',JSON.stringify(build))}catch(e){}
