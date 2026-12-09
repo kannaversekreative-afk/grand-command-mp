@@ -60,6 +60,13 @@ input[type=text]{width:100%;padding:14px;font-size:16px;border:1px solid #ddd;bo
   .stage img{object-fit:cover}
   .panel{flex:1 1 50%}
 }
+
+@media (min-width:900px){
+  .wrap{width:100vw;max-width:none;margin:0;align-items:stretch}
+  .stage{flex:none;width:50vw;height:calc(100vh - 118px);min-height:560px;aspect-ratio:auto;position:sticky;top:0}
+  .stage img{object-fit:cover;width:100%;height:100%}
+  .panel{flex:1 1 auto}
+}
 </style>
 </head>
 <body>
