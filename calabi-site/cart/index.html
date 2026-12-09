@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart — Calabi</title>
+<meta name="description" content="Your Calabi cart.">
+<style>body{margin:0;background:#f7f7f8}footer a{color:#424245;text-decoration:none;margin-left:0}</style>
+</head>
+<body>
+<header class="site-header">
+<a class="logo" href="/">calabi<span>.</span></a>
+<div class="header-actions">
+
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+</div>
+<nav class="menu" id="menu">
+<a href="/">Home</a>
+
+<a href="/calabi/build/">Build yours now</a>
+<a href="/calabi/build/">Cart</a>
+</nav>
+</header>
+<main style="max-width:640px;margin:0 auto;padding:32px 24px 48px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif">
+<h1 style="font-size:28px;margin:0 0 24px;color:#1d1d1f">Your cart</h1>
+<div id="empty" style="display:none">
+<p style="color:#424245;font-size:16px;margin:0 0 20px">Your cart is empty.</p>
+<a href="/calabi/build/" style="display:inline-block;background:#111;color:#fff;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:600">Build yours now</a>
+</div>
+<div id="item" style="display:none">
+<div style="background:#fff;border:1px solid #e5e5e7;border-radius:16px;padding:20px">
+<div style="font-size:18px;font-weight:700;color:#1d1d1f;margin-bottom:12px" id="name">Calabi</div>
+<div id="specs" style="font-size:14px;color:#424245;line-height:1.9"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;border-top:1px solid #e5e5e7;padding-top:16px">
+<label style="font-size:14px;color:#424245">Quantity <select id="qty" style="font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid #d2d2d7"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<div style="font-size:20px;font-weight:800;color:#1d1d1f" id="total">$59.99</div>
+</div>
+</div>
+<p style="font-size:14px;color:#86868b;margin:16px 0 20px" id="deposit"></p>
+<a href="/calabi/build/" style="display:block;text-align:center;background:#111;color:#fff;text-decoration:none;padding:15px;border-radius:999px;font-weight:600;font-size:16px">Checkout</a>
+<p style="text-align:center;margin:14px 0 0"><a href="/calabi/build/" style="color:#2f7bff;text-decoration:none;font-size:14px">Edit your build</a></p>
+</div>
+</main>
+<script>
+(function(){var b=null;try{b=JSON.parse(localStorage.getItem('calabi-build'))}catch(e){}
+if(!b||!b.color){document.getElementById('empty').style.display='block';return}
+document.getElementById('item').style.display='block';
+var caseOn=!!b.case;var unit=59.99+(caseOn?19.99:0);
+document.getElementById('name').textContent=b.name||'Calabi';
+document.getElementById('specs').innerHTML='Color — '+(b.color||'White')+'<br>Face — '+(b.face||'Classic')+'<br>Carry — '+(b.carry||'Keyring')+'<br>Phone case — '+(caseOn?'Yes (+$19.99)':'No');
+function upd(){var q=+document.getElementById('qty').value;var t=unit*q;document.getElementById('total').textContent='$'+t.toFixed(2);document.getElementById('deposit').textContent='$'+(10*q).toFixed(2)+' refundable deposit today. $'+(t-10*q).toFixed(2)+' due when your Calabi ships.'}
+document.getElementById('qty').addEventListener('change',upd);upd();})();
+</script>
+<div style="background:#111;color:#fff;text-align:center;font-size:12.5px;padding:9px 16px;letter-spacing:.02em">Complimentary U.S. shipping on orders of $75 or more.</div>
+<footer style="background:#f7f7f8;border-top:1px solid #e5e5e7;padding:36px 24px 28px">
+<div style="max-width:1024px;margin:0 auto;text-align:left">
+<div style="font-size:16px;font-weight:800;color:#2f7bff;margin-bottom:22px">calabi.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
+<div><div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin-bottom:10px">SHOP</div>
+<a href="/calabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Calabi</a>
+<div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin:20px 0 10px">HELP</div>
+<a href="/contact/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Support</a>
+<a href="/faq/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">FAQ</a>
+<a href="/returns/" style="display:block;font-size:13px;color:#424245;text-decoration:none">Returns &amp; warranty</a>
+</div>
+<div><div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin-bottom:10px">ABOUT US</div>
+<a href="/contact/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Founders</a>
+<a href="/mycalabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:20px">My Calabi</a>
+</div>
+<div><div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin-bottom:10px">LEGAL</div>
+<a href="/terms/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Terms of Service</a>
+<a href="/privacy/" style="display:block;font-size:13px;color:#424245;text-decoration:none">Privacy Policy</a></div>
+</div>
+<div style="border-top:1px solid #e5e5e7;margin-top:26px;padding-top:16px;font-size:12px;color:#86868b">© 2026 Calabi. All rights reserved.</div>
+</div></footer>
+</body>
+</html>
