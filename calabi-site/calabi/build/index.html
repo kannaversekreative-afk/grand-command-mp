@@ -323,7 +323,7 @@ function sbSave(email,build,qty,source){return fetch(SB_URL+'/rest/v1/calabi_pre
 document.getElementById('savebuild').addEventListener('click',function(){var em=document.getElementById('saveemail').value.trim();
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){document.getElementById('saveemail').style.borderColor='#d70015';return}
 try{localStorage.setItem('calabi-build',JSON.stringify(build));localStorage.setItem('calabi-email',em)}catch(e){}
-sbSave(em,build,1,'builder').then(function(){document.getElementById('savedmsg').style.display='block';document.getElementById('savebuild').style.display='none';document.getElementById('saveemail').style.display='none';}).catch(function(){document.getElementById('savedmsg').style.display='block';});});
+sbSave(em,build,1,'builder').then(function(r){if(r.ok){document.getElementById('savedmsg').style.display='block';document.getElementById('savebuild').style.display='none';document.getElementById('saveemail').style.display='none';}else{document.getElementById('saveemail').style.borderColor='#d70015';}}).catch(function(){document.getElementById('saveemail').style.borderColor='#d70015';});});
 </script>
 </body>
 </html>
