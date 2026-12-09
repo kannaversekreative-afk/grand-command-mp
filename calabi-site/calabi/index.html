@@ -18,8 +18,8 @@
   .icons{display:flex;gap:14px;font-size:13px;color:#222;align-items:center}
   .burger{display:none;font-size:17px;color:#111;line-height:1}
   main{display:flex;flex-wrap:wrap;background:#fff;max-width:1180px;margin:0 auto}
-  .photo{flex:1 1 380px;min-width:300px;background:#f3f3f1;display:flex;align-items:center;justify-content:center;padding:30px}
-  .photo img{width:100%;max-width:440px;height:auto;display:block}
+  .photo{flex:1 1 380px;min-width:300px;background:#f3f3f1;aspect-ratio:1/1;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
   .details{flex:1 1 320px;min-width:280px;padding:30px 30px 22px}
   .crumb{font-size:11px;color:#9a9a94;margin-bottom:8px}
   h1{font-size:21px;font-weight:600;color:#111;margin:0;line-height:1.25}
@@ -61,7 +61,7 @@
     .logo{font-size:20px}
     .icons .wide{display:none}
     .icons{font-size:15px;gap:14px}
-    .photo{padding:22px}
+    .photo{padding:0}
     .details{padding:20px 20px 8px}
     h1{font-size:20px}
     .price{font-size:15px}
