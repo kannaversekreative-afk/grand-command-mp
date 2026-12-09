@@ -239,3 +239,12 @@ img{display:block;max-width:100%}
   .fcol__head .pm{display:none}
   .fcol__body{max-height:none !important}
 }
+
+@media (max-width:820px){
+.stack__pin{height:auto}
+.stack__media{position:relative;height:62svh}
+.stack__media img{object-position:22% 50%}
+.stack__word{position:relative;top:auto;padding:26px 0 8px}
+.stack__pad{display:none}
+.stack__shade{display:none}
+}
