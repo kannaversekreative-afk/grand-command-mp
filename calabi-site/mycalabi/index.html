@@ -53,7 +53,7 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",san
 <button id="menuclose" aria-label="Close menu" style="position:absolute;top:18px;right:22px;background:none;border:0;font-size:26px;cursor:pointer;color:#1d1d1f">✕</button>
 <script>document.getElementById('menuclose').addEventListener('click',function(){document.getElementById('menu').classList.remove('open')});</script>
 
-<a href="/calabi/">Calabi 1</a>
+<a href="/calabi/">Calabi Uno</a>
 <a href="/accessories/">Accessories</a>
 </nav>
 </header><main style="max-width:640px;margin:0 auto;padding:36px 24px 56px">
@@ -84,8 +84,8 @@ document.getElementById('signedout').style.display='none';document.getElementByI
 document.getElementById('who').textContent=s.email;document.getElementById('acctemail').textContent=s.email;
 fetch(SB+'/rest/v1/calabi_preorders?select=*&order=created_at.desc',{headers:{'apikey':KEY,'Authorization':'Bearer '+s.token}}).then(function(r){return r.json()}).then(function(rows){
 var ord=rows.filter(function(r){return r.source==='checkout'}),sav=rows.filter(function(r){return r.source!=='checkout'});
-document.getElementById('orders').innerHTML=ord.length?ord.map(function(r){var b=r.build||{};return '<div style="border-top:1px solid #e5e5e7;padding:12px 0">Calabi in '+(b.color||'White')+' — '+(b.face||'Classic')+'<br><span style="color:#6e6e73">Qty '+(r.qty||1)+' · Reserved '+new Date(r.created_at).toLocaleDateString()+' · Ships March 2027</span></div>'}).join(''):'No orders yet. <a href="/calabi/build/" style="color:#2f7df6">Build yours</a>.';
-document.getElementById('saves').innerHTML=sav.length?sav.map(function(r){var b=r.build||{};return '<div style="border-top:1px solid #e5e5e7;padding:12px 0">'+(b.color||'White')+' · '+(b.face||'Classic')+(b.name?' · "'+b.name+'"':'')+'<br><span style="color:#6e6e73">Saved '+new Date(r.created_at).toLocaleDateString()+'</span></div>'}).join(''):'No saved builds yet. <a href="/calabi/build/" style="color:#2f7df6">Build yours</a>.';
+document.getElementById('orders').innerHTML=ord.length?ord.map(function(r){var b=r.build||{};return '<div style="border-top:1px solid #e5e5e7;padding:12px 0">Calabi Uno in '+(b.color||'White')+' — '+(b.face||'Classic')+'<br><span style="color:#6e6e73">Qty '+(r.qty||1)+' · Reserved '+new Date(r.created_at).toLocaleDateString()+' · Ships March 2027</span></div>'}).join(''):'No orders yet. <a href="/calabi/build/" style="color:#2f7df6">Build your Calabi Uno</a>.';
+document.getElementById('saves').innerHTML=sav.length?sav.map(function(r){var b=r.build||{};return '<div style="border-top:1px solid #e5e5e7;padding:12px 0">'+(b.color||'White')+' · '+(b.face||'Classic')+(b.name?' · "'+b.name+'"':'')+'<br><span style="color:#6e6e73">Saved '+new Date(r.created_at).toLocaleDateString()+'</span></div>'}).join(''):'No saved builds yet. <a href="/calabi/build/" style="color:#2f7df6">Build your Calabi Uno</a>.';
 }).catch(function(){document.getElementById('orders').textContent='Could not load. Try again in a moment.';});}
 document.getElementById('sendlink').addEventListener('click',function(){var em=document.getElementById('em').value.trim();
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){document.getElementById('em').style.borderColor='#d70015';return}
