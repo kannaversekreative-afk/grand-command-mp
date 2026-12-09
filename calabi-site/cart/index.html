@@ -65,8 +65,8 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",san
 </div>
 <div id="item" style="display:none">
 <h1 style="font-size:30px;color:#1d1d1f;text-align:center;margin:0 0 8px" id="headline">Your bag total is $59.99.</h1>
-<p style="text-align:center;color:#1d1d1f;font-size:17px;margin:0 0 26px">Free delivery on orders of $75 or more.</p>
-<a href="/calabi/build/" style="display:block;text-align:center;background:#0071e3;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-size:17px;font-weight:600;margin-bottom:36px">Check Out</a>
+<p style="text-align:center;color:#1d1d1f;font-size:17px;margin:0 0 26px">Ships March 2027, in preorder order. Free delivery on orders of $75 or more.</p>
+<a href="/checkout/" style="display:block;text-align:center;background:#0071e3;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-size:17px;font-weight:600;margin-bottom:36px">Check Out</a>
 <div style="text-align:center;margin-bottom:22px"><img id="photo" alt="" style="width:220px;height:220px;object-fit:cover;border-radius:16px"></div>
 <div style="font-size:22px;font-weight:700;color:#1d1d1f" id="name">Calabi</div>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
@@ -84,7 +84,7 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",san
 <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span>Due at shipping</span><span id="due">$49.99</span></div>
 <div style="border-top:1px solid #d2d2d7;margin-top:16px;padding-top:16px;display:flex;justify-content:space-between;font-size:20px;font-weight:700"><span>Your total today</span><span id="today">$10.00</span></div>
 </div>
-<a href="/calabi/build/" style="display:block;text-align:center;background:#0071e3;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-size:17px;font-weight:600;margin-top:28px">Check Out</a>
+<a href="/checkout/" style="display:block;text-align:center;background:#0071e3;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-size:17px;font-weight:600;margin-top:28px">Check Out</a>
 </div>
 </main>
 <script>
@@ -92,7 +92,7 @@ var CALABI_IMGS={"white":"data:image/webp;base64,UklGRu5oAABXRUJQVlA4IOJoAADw2gK
 (function(){var b=null;try{b=JSON.parse(localStorage.getItem('calabi-build'))}catch(e){}
 if(!b||!b.color){document.getElementById('empty').style.display='block';return}
 document.getElementById('item').style.display='block';
-var caseOn=!!b.case;var unit=59.99+(caseOn?19.99:0);
+var caseOn=(b.phonecase==="Yes"||b.case===true);var unit=59.99+(caseOn?19.99:0);
 document.getElementById('name').textContent=(b.name||'Calabi')+' in '+(b.color||'White');
 document.getElementById('photo').src=CALABI_IMGS[(b.color||'White').toLowerCase()];
 document.getElementById('specs').innerHTML='Color — '+(b.color||'White')+'<br>Face — '+(b.face||'Classic')+'<br>Carry — '+(b.carry||'Keyring')+'<br>Phone case — '+(caseOn?'Yes (+$19.99)':'No');
