@@ -138,6 +138,7 @@ input[type=text]{width:100%;padding:14px;font-size:16px;border:1px solid #ddd;bo
 <script>document.getElementById('menuclose').addEventListener('click',function(){document.getElementById('menu').classList.remove('open')});</script>
 
 <a href="/calabi/">Calabi 1</a>
+<a href="/accessories/">Accessories</a>
 </nav>
 </header>
 <div class="progress-wrap">
@@ -179,27 +180,9 @@ input[type=text]{width:100%;padding:14px;font-size:16px;border:1px solid #ddd;bo
 </div>
 </section>
 
-<section class="step" data-name="Carry">
-<p class="kicker">How it travels with you</p>
-<h1>Pick how you carry it.</h1>
-<p class="lede">Clip it, ring it, or wear it — Calabi goes anywhere you go.</p>
-<div class="options" id="carryopts">
-<button type="button" class="option" data-carry="Keyring" aria-pressed="true"><span class="option-name">Keyring</span><span class="option-note">On your keys or bag · Included</span></button>
-<button type="button" class="option" data-carry="Carabiner clip" aria-pressed="false"><span class="option-name">Carabiner clip</span><span class="option-note">Clips to a backpack or belt loop · Included</span></button>
-<button type="button" class="option" data-carry="Neck lanyard" aria-pressed="false"><span class="option-name">Neck lanyard</span><span class="option-note">Worn around your neck · Included</span></button>
-<button type="button" class="option" data-carry="Pocket only" aria-pressed="false"><span class="option-name">Pocket only</span><span class="option-note">No hardware, just Calabi · Included</span></button>
-</div>
-</section>
 
-<section class="step" data-name="Phone case">
-<p class="kicker">One more thing</p>
-<h1>Add the phone case?</h1>
-<p class="lede">Your Calabi sits on the back of your phone and charges from it — so it never needs charging.</p>
-<div class="options" id="caseopts">
-<button type="button" class="option" data-case="Yes" aria-pressed="false"><span class="option-name">Yes, add the case</span><span class="option-note">Never charge your Calabi · +$19.99</span></button>
-<button type="button" class="option" data-case="No" aria-pressed="true"><span class="option-name">No case</span><span class="option-note">Just my Calabi</span></button>
-</div>
-</section>
+
+
 
 <section class="step" data-name="Your Calabi">
 <p class="kicker">One last look</p>
@@ -208,11 +191,17 @@ input[type=text]{width:100%;padding:14px;font-size:16px;border:1px solid #ddd;bo
 <div><span>Color</span><b id="sum-color">White</b></div>
 <div><span>Name</span><b id="sum-name">Calabi</b></div>
 <div><span>Face</span><b id="sum-face">Classic</b></div>
-<div><span>Carry</span><b id="sum-carry">Keyring</b></div>
-<div><span>Phone case</span><b id="sum-case">No</b></div>
+
+
 </div>
 <div class="price" id="total">$59.99</div>
 <p class="sub" id="depositline">$10 refundable deposit today. $49.99 due when your Calabi&reg; ships.</p>
+<div style="margin:20px 0 6px;text-align:left">
+<label style="display:block;font-size:14px;color:#424245;margin-bottom:6px">Save your build — enter your email</label>
+<input id="saveemail" type="email" placeholder="you@example.com" style="width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid #d2d2d7;border-radius:10px">
+<button type="button" id="savebuild" style="width:100%;background:#111;color:#fff;border:0;padding:13px;border-radius:999px;font-size:15px;font-weight:600;margin-top:10px;cursor:pointer">Save my build</button>
+<p id="savedmsg" style="display:none;font-size:14px;color:#1d7a3a;margin-top:10px">Saved. We'll email you when your Calabi is ready to ship.</p>
+</div>
 <div class="nav"><button type="button" class="next" id="preorder">Preorder my Calabi</button></div>
 <p class="done-note" id="donenote">Your build is saved. Deposit checkout opens with the preorder — we will email you the moment it is ready.</p>
 </section>
@@ -245,8 +234,6 @@ function show(i){
     document.getElementById('sum-color').textContent = build.color;
     document.getElementById('sum-name').textContent = build.name || 'Calabi';
     document.getElementById('sum-face').textContent = build.face;
-    document.getElementById('sum-carry').textContent = build.carry;
-    document.getElementById('sum-case').textContent = build.phonecase;
     var total = build.phonecase==='Yes' ? 79.98 : 59.99;
     document.getElementById('total').textContent = '$' + total.toFixed(2);
     document.getElementById('depositline').textContent = '$10 refundable deposit today. $' + (total-10).toFixed(2) + ' due when your Calabi ships.';
@@ -265,15 +252,10 @@ function pick(groupId, apply){
 }
 pick('coloropts', function(o){ build.color = o.getAttribute('data-color'); stage(); });
 pick('faceopts', function(o){ build.face = o.getAttribute('data-face'); stage(); });
-pick('carryopts', function(o){ build.carry = o.getAttribute('data-carry'); });
-pick('caseopts', function(o){ build.phonecase = o.getAttribute('data-case'); });
 document.getElementById('calname').addEventListener('input', function(e){ build.name = e.target.value.trim(); });
 document.getElementById('nextbtn').addEventListener('click', function(){ if(cur < steps.length-1) show(cur+1); });
 document.getElementById('backbtn').addEventListener('click', function(){ if(cur > 0) show(cur-1); });
-document.getElementById('preorder').addEventListener('click', function(){
-  try{ localStorage.setItem('calabi-build', JSON.stringify(build)); }catch(e){}
-  document.getElementById('donenote').style.display = 'block';
-});
+document.getElementById('preorder').addEventListener('click',function(){try{localStorage.setItem('calabi-build',JSON.stringify(build))}catch(e){}location.href='/checkout/';});
 stage();
 show(0);
 </script>
@@ -334,6 +316,14 @@ var p=document.getElementById('bagpanel');
 document.getElementById('bagbtn').addEventListener('click',function(){p.style.display='block'});
 document.getElementById('bagclose').addEventListener('click',function(){p.style.display='none'});
 })();
+</script>
+<script>
+var SB_URL='https://lnalpfhahufwhgpslcjs.supabase.co';var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxuYWxwZmhhaHVmd2hncHNsY2pzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyOTk5NzQsImV4cCI6MjExMTg3NTk3NH0.BQVlAOQf09QfXj4kFR2-nOA6jnc5oWFfBMgsWxXtNcI';
+function sbSave(email,build,qty,source){return fetch(SB_URL+'/rest/v1/calabi_preorders',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({email:email,build:build,qty:qty,source:source})})}
+document.getElementById('savebuild').addEventListener('click',function(){var em=document.getElementById('saveemail').value.trim();
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){document.getElementById('saveemail').style.borderColor='#d70015';return}
+try{localStorage.setItem('calabi-build',JSON.stringify(build));localStorage.setItem('calabi-email',em)}catch(e){}
+sbSave(em,build,1,'builder').then(function(){document.getElementById('savedmsg').style.display='block';document.getElementById('savebuild').style.display='none';document.getElementById('saveemail').style.display='none';}).catch(function(){document.getElementById('savedmsg').style.display='block';});});
 </script>
 </body>
 </html>
