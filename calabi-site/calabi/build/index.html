@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build your Calabi — calabi.us</title>
+<title>Build your Calabi Uno — calabi.us</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#111}
@@ -54,22 +54,12 @@ input[type=text]{width:100%;padding:14px;font-size:16px;border:1px solid #ddd;bo
 .menu a{display:block;padding:14px 18px;font-size:15px;color:#111;text-decoration:none;border-bottom:1px solid #f3f3f1}
 .menu a:last-child{border-bottom:none}
 
-@media (min-width:900px){
-  .wrap{max-width:none;align-items:stretch}
-  .stage{flex:0 0 50%;aspect-ratio:auto;height:calc(100vh - 118px);min-height:560px;position:sticky;top:0}
-  .stage img{object-fit:cover}
-  .panel{flex:1 1 50%}
-}
-
-@media (min-width:900px){
-  .wrap{width:100vw;max-width:none;margin:0;align-items:stretch}
-  .stage{flex:none;width:50vw;height:calc(100vh - 118px);min-height:560px;aspect-ratio:auto;position:sticky;top:0}
+@media (min-width:1200px){
+  html,body{overflow-x:hidden}
+  .wrap{width:100%;max-width:none;margin:0;height:auto;align-items:flex-start}
+  .stage{flex:0 0 50%;width:50%;height:calc(100vh - 92px);min-height:560px;aspect-ratio:auto;position:sticky;top:0;align-self:flex-start}
   .stage img{object-fit:cover;width:100%;height:100%}
-  .panel{flex:1 1 auto}
-}
-
-@media (min-width:900px){
-  .panel{display:flex;flex-direction:column;height:calc(100vh - 118px);min-height:560px;padding:36px 40px 28px}
+  .panel{flex:1 1 50%;display:flex;flex-direction:column;height:auto;min-height:calc(100vh - 92px);padding:36px 40px 28px}
   .step.active{display:flex;flex-direction:column;flex:1}
   .options{gap:14px;margin-top:8px}
   .option{min-height:120px;padding:22px}
@@ -77,19 +67,6 @@ input[type=text]{width:100%;padding:14px;font-size:16px;border:1px solid #ddd;bo
   #stepnav{margin-top:auto}
   .panel h1{font-size:32px}
   .lede{font-size:16px;margin-bottom:30px}
-}
-
-@media (min-width:900px){
-  html,body{overflow-x:hidden}
-  .stage{height:calc(100vh - 152px)}
-  .panel{height:calc(100vh - 152px)}
-}
-
-@media (min-width:900px){
-  html,body{overflow-x:hidden}
-  .wrap{width:100%;height:calc(100vh - 172px)}
-  .stage{height:100%;min-height:0}
-  .panel{height:100%;min-height:0}
 }
 
 .site-footer{border-top:1px solid #ececea;padding:36px 20px 28px;background:#fafafa;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -152,7 +129,7 @@ input[type=text]{width:100%;padding:14px;font-size:16px;border:1px solid #ddd;bo
 <section class="step active" data-name="Color">
 <p class="kicker">Start with the base model</p>
 <h1>Choose your color.</h1>
-<p class="lede">Every Calabi starts as the white base model. Make it yours.</p>
+<p class="lede">Every Calabi Uno starts as the white base model. Make it yours.</p>
 <div class="options" id="coloropts">
 <button type="button" class="option" data-color="White" aria-pressed="true"><span class="dot" style="background:#f4f1ea"></span><span class="option-name">White</span><span class="option-note">The base model</span></button>
 <button type="button" class="option" data-color="Blue" aria-pressed="false"><span class="dot" style="background:#2f6df6"></span><span class="option-name">Blue</span><span class="option-note">Bright and friendly</span></button>
@@ -186,10 +163,10 @@ input[type=text]{width:100%;padding:14px;font-size:16px;border:1px solid #ddd;bo
 
 <section class="step" data-name="Your Calabi">
 <p class="kicker">One last look</p>
-<h1>Your Calabi is ready.</h1>
+<h1>Your Calabi Uno is ready.</h1>
 <div class="summary">
 <div><span>Color</span><b id="sum-color">White</b></div>
-<div><span>Name</span><b id="sum-name">Calabi</b></div>
+<div><span>Name</span><b id="sum-name">Calabi Uno</b></div>
 <div><span>Face</span><b id="sum-face">Classic</b></div>
 
 
@@ -202,7 +179,7 @@ input[type=text]{width:100%;padding:14px;font-size:16px;border:1px solid #ddd;bo
 <button type="button" id="savebuild" style="width:100%;background:#111;color:#fff;border:0;padding:13px;border-radius:999px;font-size:15px;font-weight:600;margin-top:10px;cursor:pointer">Save my build</button>
 <p id="savedmsg" style="display:none;font-size:14px;color:#1d7a3a;margin-top:10px">Saved. We'll email you when your Calabi is ready to ship.</p>
 </div>
-<div class="nav"><button type="button" class="next" id="preorder">Preorder my Calabi</button></div>
+<div class="nav"><button type="button" class="next" id="preorder">Preorder my Calabi Uno</button></div>
 <p class="done-note" id="donenote">Your build is saved. Deposit checkout opens with the preorder — we will email you the moment it is ready.</p>
 </section>
 
@@ -232,7 +209,7 @@ function show(i){
   document.getElementById('stepnav').style.display = i===steps.length-1 ? 'none' : 'flex';
   if(i === steps.length-1){
     document.getElementById('sum-color').textContent = build.color;
-    document.getElementById('sum-name').textContent = build.name || 'Calabi';
+    document.getElementById('sum-name').textContent = build.name || 'Calabi Uno';
     document.getElementById('sum-face').textContent = build.face;
     var total = build.phonecase==='Yes' ? 79.98 : 59.99;
     document.getElementById('total').textContent = '$' + total.toFixed(2);
@@ -268,13 +245,12 @@ document.getElementById('burger').addEventListener('click',function(){
 });
 </script>
 
-<div style="background:#111;color:#fff;text-align:center;font-size:12.5px;padding:9px 16px;letter-spacing:.02em">Complimentary U.S. shipping on orders of $75 or more.</div>
 <footer style="background:#f7f7f8;border-top:1px solid #e5e5e7;padding:36px 24px 28px">
 <div style="max-width:1024px;margin:0 auto;text-align:left">
 <div style="font-size:16px;font-weight:800;color:#2f7bff;margin-bottom:22px">calabi.</div>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
 <div><div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin-bottom:10px">SHOP</div>
-<a href="/calabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Calabi</a>
+<a href="/calabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Calabi Uno</a>
 <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin:20px 0 10px">HELP</div>
 <a href="/contact/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Support</a>
 <a href="/faq/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">FAQ</a>
@@ -309,7 +285,7 @@ var badge=document.getElementById('bagcount');
 if(b&&b.color){badge.style.display='block';badge.textContent=qty}
 function render(){var el=document.getElementById('bagbody');
 if(!b||!b.color){el.innerHTML='<h2 style="font-size:32px;color:#1d1d1f;margin:8px 0 18px">Your Bag is empty.</h2><a href="/calabi/build/" style="color:#0066cc;font-size:19px">Shop Now</a>';return}
-var nm=(b.name||'Calabi');var img=CALABI_IMGS[(b.color||'White').toLowerCase()];
+var nm=(b.name||'Calabi Uno');var img=CALABI_IMGS[(b.color||'White').toLowerCase()];
 el.innerHTML='<h2 style="font-size:32px;color:#1d1d1f;margin:8px 0 26px">Bag</h2><div style="display:flex;align-items:center;gap:18px;margin-bottom:30px"><img src="'+img+'" alt="" style="width:88px;height:88px;object-fit:cover;border-radius:12px"><div style="font-size:21px;font-weight:600;color:#1d1d1f">'+nm+' in '+(b.color||'White')+'</div></div><a href="/cart/" style="display:block;text-align:center;background:#0071e3;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-size:17px;font-weight:600">Review Bag</a>'}
 render();
 var p=document.getElementById('bagpanel');
