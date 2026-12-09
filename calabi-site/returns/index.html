@@ -53,7 +53,7 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",san
 <button id="menuclose" aria-label="Close menu" style="position:absolute;top:18px;right:22px;background:none;border:0;font-size:26px;cursor:pointer;color:#1d1d1f">✕</button>
 <script>document.getElementById('menuclose').addEventListener('click',function(){document.getElementById('menu').classList.remove('open')});</script>
 
-<a href="/calabi/">Calabi 1</a>
+<a href="/calabi/">Calabi Uno</a>
 <a href="/accessories/">Accessories</a>
 </nav>
 </header>
@@ -62,11 +62,11 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",san
 <h1>Returns &amp; Warranty</h1>
 <p class="updated">Last updated December 9, 2026</p>
 <h2>Preorder deposits</h2>
-<p>Your $10 deposit is refundable at any time before your Calabi ships, for any reason. Cancel from your order email or <a href="/contact/">contact us</a> and the refund goes back to your original payment method.</p>
+<p>Your $10 deposit is refundable at any time before your Calabi Uno ships, for any reason. Cancel from your order email or <a href="/contact/">contact us</a> and the refund goes back to your original payment method.</p>
 <h2>30-day returns</h2>
-<p>If your Calabi is not right for you, return it within 30 days of delivery for a full refund of the purchase price. The device must be in working condition with its accessories. We email you a prepaid return label — return shipping is on us.</p>
+<p>If your Calabi Uno is not right for you, return it within 30 days of delivery for a full refund of the purchase price. The device must be in working condition with its accessories. We email you a prepaid return label — return shipping is on us.</p>
 <h2>One-year warranty</h2>
-<p>Every Calabi is covered for one year from delivery against defects in materials and workmanship — including the battery, speaker, microphone, and charging contacts. If something fails, we repair or replace it free. Accidental damage (drops, water, chewing by pets) is not covered, but contact us anyway; we will always try to make it right.</p>
+<p>Every Calabi Uno is covered for one year from delivery against defects in materials and workmanship — including the battery, speaker, microphone, and charging contacts. If something fails, we repair or replace it free. Accidental damage (drops, water, chewing by pets) is not covered, but contact us anyway; we will always try to make it right.</p>
 <h2>Exchanges</h2>
 <p>Wrong color or face? Exchange within 30 days of delivery, free, subject to availability.</p>
 <h2>How to start a return</h2>
@@ -81,13 +81,12 @@ document.getElementById('burger').addEventListener('click',function(){
   this.setAttribute('aria-expanded',open?'true':'false');
 });
 </script>
-<div style="background:#111;color:#fff;text-align:center;font-size:12.5px;padding:9px 16px;letter-spacing:.02em">Complimentary U.S. shipping on orders of $75 or more.</div>
 <footer style="background:#f7f7f8;border-top:1px solid #e5e5e7;padding:36px 24px 28px">
 <div style="max-width:1024px;margin:0 auto;text-align:left">
 <div style="font-size:16px;font-weight:800;color:#2f7bff;margin-bottom:22px">calabi.</div>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
 <div><div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin-bottom:10px">SHOP</div>
-<a href="/calabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Calabi</a>
+<a href="/calabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Calabi Uno</a>
 <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin:20px 0 10px">HELP</div>
 <a href="/contact/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Support</a>
 <a href="/faq/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">FAQ</a>
@@ -122,7 +121,7 @@ var badge=document.getElementById('bagcount');
 if(b&&b.color){badge.style.display='block';badge.textContent=qty}
 function render(){var el=document.getElementById('bagbody');
 if(!b||!b.color){el.innerHTML='<h2 style="font-size:32px;color:#1d1d1f;margin:8px 0 18px">Your Bag is empty.</h2><a href="/calabi/build/" style="color:#0066cc;font-size:19px">Shop Now</a>';return}
-var nm=(b.name||'Calabi');var img=CALABI_IMGS[(b.color||'White').toLowerCase()];
+var nm=(b.name||'Calabi Uno');var img=CALABI_IMGS[(b.color||'White').toLowerCase()];
 el.innerHTML='<h2 style="font-size:32px;color:#1d1d1f;margin:8px 0 26px">Bag</h2><div style="display:flex;align-items:center;gap:18px;margin-bottom:30px"><img src="'+img+'" alt="" style="width:88px;height:88px;object-fit:cover;border-radius:12px"><div style="font-size:21px;font-weight:600;color:#1d1d1f">'+nm+' in '+(b.color||'White')+'</div></div><a href="/cart/" style="display:block;text-align:center;background:#0071e3;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-size:17px;font-weight:600">Review Bag</a>'}
 render();
 var p=document.getElementById('bagpanel');

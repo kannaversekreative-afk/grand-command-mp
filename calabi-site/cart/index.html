@@ -66,7 +66,7 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",san
 <p style="text-align:center;color:#1d1d1f;font-size:17px;margin:0 0 26px">Ships March 2027, in preorder order. Free delivery on orders of $75 or more.</p>
 <a href="/checkout/" style="display:block;text-align:center;background:#0071e3;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-size:17px;font-weight:600;margin-bottom:36px">Check Out</a>
 <div style="text-align:center;margin-bottom:22px"><img id="photo" alt="" style="width:220px;height:220px;object-fit:cover;border-radius:16px"></div>
-<div style="font-size:22px;font-weight:700;color:#1d1d1f" id="name">Calabi</div>
+<div style="font-size:22px;font-weight:700;color:#1d1d1f" id="name">Calabi Uno</div>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
 <label style="font-size:18px;color:#1d1d1f"><select id="qty" style="font-size:18px;border:0;background:none;font-weight:600"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <div style="font-size:20px;font-weight:700;color:#1d1d1f" id="linetotal">$59.99</div>
@@ -91,7 +91,7 @@ var CALABI_IMGS={"white":"data:image/webp;base64,UklGRu5oAABXRUJQVlA4IOJoAADw2gK
 if(!b||!b.color){document.getElementById('empty').style.display='block';return}
 document.getElementById('item').style.display='block';
 var unit=59.99;
-document.getElementById('name').textContent=(b.name||'Calabi')+' in '+(b.color||'White');
+document.getElementById('name').textContent=(b.name||'Calabi Uno')+' in '+(b.color||'White');
 document.getElementById('photo').src=CALABI_IMGS[(b.color||'White').toLowerCase()];
 document.getElementById('specs').innerHTML='Color — '+(b.color||'White')+'<br>Face — '+(b.face||'Classic')+'<br>Carry — '+(b.carry||'Keyring')+'<br>Phone case — '+(caseOn?'Yes (+$19.99)':'No');
 var qsel=document.getElementById('qty');try{qsel.value=localStorage.getItem('calabi-qty')||1}catch(e){}
@@ -107,13 +107,12 @@ document.getElementById('details').addEventListener('click',function(e){e.preven
 document.getElementById('remove').addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem('calabi-build')}catch(err){}location.reload();});
 })();
 </script>
-<div style="background:#111;color:#fff;text-align:center;font-size:12.5px;padding:9px 16px;letter-spacing:.02em">Complimentary U.S. shipping on orders of $75 or more.</div>
 <footer style="background:#f7f7f8;border-top:1px solid #e5e5e7;padding:36px 24px 28px">
 <div style="max-width:1024px;margin:0 auto;text-align:left">
 <div style="font-size:16px;font-weight:800;color:#2f7bff;margin-bottom:22px">calabi.</div>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
 <div><div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin-bottom:10px">SHOP</div>
-<a href="/calabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Calabi</a>
+<a href="/calabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Calabi Uno</a>
 <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin:20px 0 10px">HELP</div>
 <a href="/contact/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Support</a>
 <a href="/faq/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">FAQ</a>
@@ -147,7 +146,7 @@ var badge=document.getElementById('bagcount');
 if(b&&b.color){badge.style.display='block';badge.textContent=qty}
 function render(){var el=document.getElementById('bagbody');
 if(!b||!b.color){el.innerHTML='<h2 style="font-size:32px;color:#1d1d1f;margin:8px 0 18px">Your Bag is empty.</h2><a href="/calabi/build/" style="color:#0066cc;font-size:19px">Shop Now</a>';return}
-var nm=(b.name||'Calabi');var img=CALABI_IMGS[(b.color||'White').toLowerCase()];
+var nm=(b.name||'Calabi Uno');var img=CALABI_IMGS[(b.color||'White').toLowerCase()];
 el.innerHTML='<h2 style="font-size:32px;color:#1d1d1f;margin:8px 0 26px">Bag</h2><div style="display:flex;align-items:center;gap:18px;margin-bottom:30px"><img src="'+img+'" alt="" style="width:88px;height:88px;object-fit:cover;border-radius:12px"><div style="font-size:21px;font-weight:600;color:#1d1d1f">'+nm+' in '+(b.color||'White')+'</div></div><a href="/cart/" style="display:block;text-align:center;background:#0071e3;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-size:17px;font-weight:600">Review Bag</a>'}
 render();
 var p=document.getElementById('bagpanel');

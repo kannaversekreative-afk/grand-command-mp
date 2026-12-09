@@ -53,7 +53,7 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",san
 <button id="menuclose" aria-label="Close menu" style="position:absolute;top:18px;right:22px;background:none;border:0;font-size:26px;cursor:pointer;color:#1d1d1f">✕</button>
 <script>document.getElementById('menuclose').addEventListener('click',function(){document.getElementById('menu').classList.remove('open')});</script>
 
-<a href="/calabi/">Calabi 1</a>
+<a href="/calabi/">Calabi Uno</a>
 <a href="/accessories/">Accessories</a>
 </nav>
 </header>
@@ -64,10 +64,10 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",san
 <p>This Privacy Policy explains what Calabi collects, why, and the choices you have. The short version: Calabi only listens when you talk to it, we never sell your data, and you can delete everything.</p>
 <h2>What we collect</h2>
 <ul>
-<li><b>Account information:</b> name, email, and the name you give your Calabi.</li>
+<li><b>Account information:</b> name, email, and the name you give your Calabi Uno.</li>
 <li><b>Voice interactions:</b> when you press and talk to Calabi, the audio is sent through your phone to our servers to generate a response. Calabi does not record continuously and has no camera.</li>
 <li><b>Usage information:</b> feature usage, device status (such as battery level), and app settings.</li>
-<li><b>Location for tracking:</b> if you enable the tracker feature, location information is handled through the tracker network (such as Apple Find My) under that network's privacy protections.</li>
+<li><b>Location for finding your device:</b> if you enable the finding feature, location information is handled through the finding network under that network's privacy protections.</li>
 <li><b>Order information:</b> shipping address and order details. Payment card details are handled by our payment processor and never stored on our servers.</li>
 </ul>
 <h2>How we use it</h2>
@@ -82,7 +82,7 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",san
 <ul>
 <li><b>Delete everything:</b> delete your account and data at any time in the app or by contacting us. Deletion completes within 30 days.</li>
 <li><b>Memory controls:</b> choose what Calabi remembers, and clear its memory whenever you like.</li>
-<li><b>Tracker:</b> turn tracking off in the app at any time.</li>
+<li><b>Location finding:</b> turn location finding off in the app at any time.</li>
 </ul>
 <h2>Children</h2>
 <p>Accounts for users under 18 are created and managed by a parent or guardian. We collect only the information needed to operate the service for the child, under the parent's control, and parents may review or delete their child's information at any time.</p>
@@ -100,13 +100,12 @@ document.getElementById('burger').addEventListener('click',function(){
   this.setAttribute('aria-expanded',open?'true':'false');
 });
 </script>
-<div style="background:#111;color:#fff;text-align:center;font-size:12.5px;padding:9px 16px;letter-spacing:.02em">Complimentary U.S. shipping on orders of $75 or more.</div>
 <footer style="background:#f7f7f8;border-top:1px solid #e5e5e7;padding:36px 24px 28px">
 <div style="max-width:1024px;margin:0 auto;text-align:left">
 <div style="font-size:16px;font-weight:800;color:#2f7bff;margin-bottom:22px">calabi.</div>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
 <div><div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin-bottom:10px">SHOP</div>
-<a href="/calabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Calabi</a>
+<a href="/calabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Calabi Uno</a>
 <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin:20px 0 10px">HELP</div>
 <a href="/contact/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Support</a>
 <a href="/faq/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">FAQ</a>
@@ -141,7 +140,7 @@ var badge=document.getElementById('bagcount');
 if(b&&b.color){badge.style.display='block';badge.textContent=qty}
 function render(){var el=document.getElementById('bagbody');
 if(!b||!b.color){el.innerHTML='<h2 style="font-size:32px;color:#1d1d1f;margin:8px 0 18px">Your Bag is empty.</h2><a href="/calabi/build/" style="color:#0066cc;font-size:19px">Shop Now</a>';return}
-var nm=(b.name||'Calabi');var img=CALABI_IMGS[(b.color||'White').toLowerCase()];
+var nm=(b.name||'Calabi Uno');var img=CALABI_IMGS[(b.color||'White').toLowerCase()];
 el.innerHTML='<h2 style="font-size:32px;color:#1d1d1f;margin:8px 0 26px">Bag</h2><div style="display:flex;align-items:center;gap:18px;margin-bottom:30px"><img src="'+img+'" alt="" style="width:88px;height:88px;object-fit:cover;border-radius:12px"><div style="font-size:21px;font-weight:600;color:#1d1d1f">'+nm+' in '+(b.color||'White')+'</div></div><a href="/cart/" style="display:block;text-align:center;background:#0071e3;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-size:17px;font-weight:600">Review Bag</a>'}
 render();
 var p=document.getElementById('bagpanel');

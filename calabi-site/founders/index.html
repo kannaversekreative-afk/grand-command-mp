@@ -58,16 +58,15 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",san
 </nav>
 </header><main style="max-width:640px;margin:0 auto;padding:36px 24px 56px">
 <h1 style="font-size:30px;color:#1d1d1f;margin:0 0 18px">Founders</h1>
-<p style="font-size:17px;color:#424245;line-height:1.7">Calabi was founded by <a href="https://aorila.com" style="color:#1d1d1f;text-decoration:underline">Aorila</a>. We build small things that help people every day — Calabi is the first: a voice you can carry anywhere, made to be picked up instead of your phone.</p>
+<p style="font-size:17px;color:#424245;line-height:1.7">Calabi was founded by <a href="https://aorila.com" style="color:#1d1d1f;text-decoration:underline">Aorila</a>. We build small things that help people every day — Calabi Uno is the first: a voice you can carry anywhere, made to be picked up instead of your phone.</p>
 <p style="font-size:17px;color:#424245;line-height:1.7">Questions? <a href="/contact/" style="color:#0066cc">Contact us</a>.</p>
 </main>
-<div style="background:#111;color:#fff;text-align:center;font-size:12.5px;padding:9px 16px;letter-spacing:.02em">Complimentary U.S. shipping on orders of $75 or more.</div>
 <footer style="background:#f7f7f8;border-top:1px solid #e5e5e7;padding:36px 24px 28px">
 <div style="max-width:1024px;margin:0 auto;text-align:left">
 <div style="font-size:16px;font-weight:800;color:#2f7bff;margin-bottom:22px">calabi.</div>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
 <div><div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin-bottom:10px">SHOP</div>
-<a href="/calabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Calabi</a>
+<a href="/calabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Calabi Uno</a>
 <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin:20px 0 10px">HELP</div>
 <a href="/contact/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Support</a>
 <a href="/faq/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">FAQ</a>
@@ -101,7 +100,7 @@ var badge=document.getElementById('bagcount');
 if(b&&b.color){badge.style.display='block';badge.textContent=qty}
 function render(){var el=document.getElementById('bagbody');
 if(!b||!b.color){el.innerHTML='<h2 style="font-size:32px;color:#1d1d1f;margin:8px 0 18px">Your Bag is empty.</h2><a href="/calabi/build/" style="color:#0066cc;font-size:19px">Shop Now</a>';return}
-var nm=(b.name||'Calabi');var img=CALABI_IMGS[(b.color||'White').toLowerCase()];
+var nm=(b.name||'Calabi Uno');var img=CALABI_IMGS[(b.color||'White').toLowerCase()];
 el.innerHTML='<h2 style="font-size:32px;color:#1d1d1f;margin:8px 0 26px">Bag</h2><div style="display:flex;align-items:center;gap:18px;margin-bottom:30px"><img src="'+img+'" alt="" style="width:88px;height:88px;object-fit:cover;border-radius:12px"><div style="font-size:21px;font-weight:600;color:#1d1d1f">'+nm+' in '+(b.color||'White')+'</div></div><a href="/cart/" style="display:block;text-align:center;background:#0071e3;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-size:17px;font-weight:600">Review Bag</a>'}
 render();
 var p=document.getElementById('bagpanel');

@@ -53,7 +53,7 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",san
 <button id="menuclose" aria-label="Close menu" style="position:absolute;top:18px;right:22px;background:none;border:0;font-size:26px;cursor:pointer;color:#1d1d1f">✕</button>
 <script>document.getElementById('menuclose').addEventListener('click',function(){document.getElementById('menu').classList.remove('open')});</script>
 
-<a href="/calabi/">Calabi 1</a>
+<a href="/calabi/">Calabi Uno</a>
 <a href="/accessories/">Accessories</a>
 </nav>
 </header>
@@ -63,19 +63,19 @@ body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",san
 <p class="updated">Last updated December 9, 2026</p>
 <p>These Terms of Service ("Terms") govern your use of calabi.us and your purchase of Calabi products and services from Calabi ("Calabi," "we," "us"). By using this site or placing an order, you agree to these Terms.</p>
 <h2>1. Preorders and deposits</h2>
-<p>Calabi is offered on preorder. You pay a $10 refundable deposit today, and the remaining balance is charged when your Calabi ships. Your deposit is fully refundable at any time before your order ships — no questions asked. If we cancel or materially change a preorder, you receive a full refund of everything you paid.</p>
+<p>Calabi Uno is offered on preorder. You pay a $10 refundable deposit today, and the remaining balance is charged when your Calabi Uno ships. Your deposit is fully refundable at any time before your order ships — no questions asked. If we cancel or materially change a preorder, you receive a full refund of everything you paid.</p>
 <h2>2. Pricing</h2>
-<p>Calabi is $59.99. Prices are in U.S. dollars and do not include applicable taxes, which are calculated at checkout. The price you preorder at is the price you pay.</p>
+<p>Calabi Uno is $59.99. Prices are in U.S. dollars and do not include applicable taxes, which are calculated at checkout. The price you preorder at is the price you pay.</p>
 <h2>3. Shipping</h2>
 <p>Gift Sets ship in January 2027. Calabi devices ship beginning March 2027, in the order preorders were placed. Shipping dates are estimates; if a date moves materially, we will tell you and you may cancel for a full refund. U.S. shipping is complimentary on orders of $75 or more.</p>
 <h2>4. The Calabi service</h2>
-<p>Calabi works with the Calabi app and our servers. Voice features require a paired phone and an internet connection through that phone. Some features (including tracker network support and music features) depend on third-party platforms and may change or require certification. Music plays through your own music subscription via your phone.</p>
+<p>Calabi works with the Calabi app and our servers. Voice features require a paired phone and an internet connection through that phone. Some features (including location-finding and music features) depend on third-party platforms and may change or require certification. Music plays through your own music subscription via your phone.</p>
 <h2>5. Acceptable use</h2>
 <p>You agree not to misuse Calabi or the service: no unlawful use, no attempts to access other users' data, no reverse engineering of the service, and no use that harms others. We may suspend accounts that violate these Terms.</p>
 <h2>6. Children</h2>
 <p>Calabi accounts for users under 18 must be created and managed by a parent or guardian, who is responsible for the account and for reviewing the Privacy Policy.</p>
 <h2>7. Warranty and returns</h2>
-<p>Every Calabi includes a one-year limited warranty against defects in materials and workmanship. Returns are governed by our <a href="/returns/">Returns &amp; Warranty</a> policy, which is part of these Terms.</p>
+<p>Every Calabi Uno includes a one-year limited warranty against defects in materials and workmanship. Returns are governed by our <a href="/returns/">Returns &amp; Warranty</a> policy, which is part of these Terms.</p>
 <h2>8. Limitation of liability</h2>
 <p>To the fullest extent permitted by law, Calabi is not liable for indirect, incidental, or consequential damages. Our total liability for any claim is limited to the amount you paid us for the product or service giving rise to the claim. Nothing in these Terms limits liability that cannot be limited by law.</p>
 <h2>9. Changes</h2>
@@ -94,13 +94,12 @@ document.getElementById('burger').addEventListener('click',function(){
   this.setAttribute('aria-expanded',open?'true':'false');
 });
 </script>
-<div style="background:#111;color:#fff;text-align:center;font-size:12.5px;padding:9px 16px;letter-spacing:.02em">Complimentary U.S. shipping on orders of $75 or more.</div>
 <footer style="background:#f7f7f8;border-top:1px solid #e5e5e7;padding:36px 24px 28px">
 <div style="max-width:1024px;margin:0 auto;text-align:left">
 <div style="font-size:16px;font-weight:800;color:#2f7bff;margin-bottom:22px">calabi.</div>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
 <div><div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin-bottom:10px">SHOP</div>
-<a href="/calabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Calabi</a>
+<a href="/calabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Calabi Uno</a>
 <div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin:20px 0 10px">HELP</div>
 <a href="/contact/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Support</a>
 <a href="/faq/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">FAQ</a>
@@ -135,7 +134,7 @@ var badge=document.getElementById('bagcount');
 if(b&&b.color){badge.style.display='block';badge.textContent=qty}
 function render(){var el=document.getElementById('bagbody');
 if(!b||!b.color){el.innerHTML='<h2 style="font-size:32px;color:#1d1d1f;margin:8px 0 18px">Your Bag is empty.</h2><a href="/calabi/build/" style="color:#0066cc;font-size:19px">Shop Now</a>';return}
-var nm=(b.name||'Calabi');var img=CALABI_IMGS[(b.color||'White').toLowerCase()];
+var nm=(b.name||'Calabi Uno');var img=CALABI_IMGS[(b.color||'White').toLowerCase()];
 el.innerHTML='<h2 style="font-size:32px;color:#1d1d1f;margin:8px 0 26px">Bag</h2><div style="display:flex;align-items:center;gap:18px;margin-bottom:30px"><img src="'+img+'" alt="" style="width:88px;height:88px;object-fit:cover;border-radius:12px"><div style="font-size:21px;font-weight:600;color:#1d1d1f">'+nm+' in '+(b.color||'White')+'</div></div><a href="/cart/" style="display:block;text-align:center;background:#0071e3;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-size:17px;font-weight:600">Review Bag</a>'}
 render();
 var p=document.getElementById('bagpanel');
