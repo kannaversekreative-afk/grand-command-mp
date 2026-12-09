@@ -53,6 +53,13 @@ input[type=text]{width:100%;padding:14px;font-size:16px;border:1px solid #ddd;bo
 .menu.open{display:block}
 .menu a{display:block;padding:14px 18px;font-size:15px;color:#111;text-decoration:none;border-bottom:1px solid #f3f3f1}
 .menu a:last-child{border-bottom:none}
+
+@media (min-width:900px){
+  .wrap{max-width:none;align-items:stretch}
+  .stage{flex:0 0 50%;aspect-ratio:auto;height:calc(100vh - 118px);min-height:560px;position:sticky;top:0}
+  .stage img{object-fit:cover}
+  .panel{flex:1 1 50%}
+}
 </style>
 </head>
 <body>
