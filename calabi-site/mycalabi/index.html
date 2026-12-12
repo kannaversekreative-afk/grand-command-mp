@@ -1,145 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Calabi — Sign in</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="refresh" content="0; url=/">
+<title>Calabi — Coming soon</title>
+<meta name="description" content="Calabi — Coming soon.">
+<meta property="og:title" content="Calabi — Coming soon">
+<meta property="og:description" content="Coming soon.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calabi.us/">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#111}
-.bar{background:#000;color:#fff;text-align:center;font-size:11px;letter-spacing:.04em;padding:8px 10px}
-.site-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #ececea;position:relative;background:#fff}
-.site-header .logo{font-size:20px;font-weight:700;letter-spacing:-.02em;color:#2f7df6;text-decoration:none}
-.site-header .logo span{color:#2f7df6}
-.header-actions{display:flex;align-items:center;gap:16px}
-.cart-link{display:flex;align-items:center}
-.burger{background:none;border:none;cursor:pointer;padding:4px;display:flex}
-.menu{display:none;position:absolute;top:100%;right:0;background:#fff;border:1px solid #ececea;border-top:none;min-width:200px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.08)}
-.menu.open{display:block}
-.menu a{display:block;padding:14px 18px;font-size:15px;color:#111;text-decoration:none;border-bottom:1px solid #f3f3f1}
-.menu a:last-child{border-bottom:none}
-.page{max-width:760px;margin:0 auto;padding:36px 20px 60px}
-.page h1{font-size:30px;margin:0 0 8px}
-.page h2{font-size:20px;margin:30px 0 8px}
-.page p,.page li{font-size:15.5px;line-height:1.65;color:#333}
-.page .updated{font-size:13px;color:#888;margin:0 0 24px}
-.site-footer{border-top:1px solid #ececea;padding:36px 20px 28px;background:#fafafa}
-.foot-cols{display:flex;flex-wrap:wrap;gap:36px;max-width:900px;margin:0 auto}
-.foot-cols b{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px}
-.foot-cols a{display:block;font-size:14px;color:#444;text-decoration:none;padding:4px 0}
-.foot-note{max-width:900px;margin:26px auto 0;font-size:12.5px;color:#999}
-.site-header .logo{color:#2f7df6 !important}</style>
-<style>
-#menu{position:fixed!important;inset:0!important;background:#fbfbfd!important;z-index:998!important;padding:84px 28px!important;display:none}
-#menu.open{display:block!important}
-#menu a{display:block!important;font-size:30px!important;font-weight:700!important;color:#1d1d1f!important;text-decoration:none!important;margin-bottom:26px!important;border:0!important}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Helvetica Neue",Arial,system-ui,sans-serif;color:#111;background:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+.hero-logo{color:#2f7df6;font-size:42px;font-weight:700;letter-spacing:-.04em;line-height:1}
+h1{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:24px 0 16px}
+p{font-size:16px;line-height:1.55}
+a{color:#2f7df6;text-decoration:none;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<div class="bar">Complimentary U.S. shipping on orders of $75 or more.</div>
-<header class="site-header">
-<a class="logo" href="/">calabi<span>.</span></a>
-<div class="header-actions">
-
-<button id="bagbtn" aria-label="Bag" style="background:none;border:0;cursor:pointer;padding:6px;position:relative;margin-right:4px">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
-<span id="bagcount" style="display:none;position:absolute;right:-2px;bottom:-2px;background:#111;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;line-height:18px;text-align:center">1</span>
-</button>
-<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-</button>
-</div>
-<nav class="menu" id="menu">
-<button id="menuclose" aria-label="Close menu" style="position:absolute;top:18px;right:22px;background:none;border:0;font-size:26px;cursor:pointer;color:#1d1d1f">✕</button>
-<script>document.getElementById('menuclose').addEventListener('click',function(){document.getElementById('menu').classList.remove('open')});</script>
-
-<a href="/calabi/">Calabi Uno</a>
-<a href="/accessories/">Accessories</a>
-</nav>
-</header><main style="max-width:640px;margin:0 auto;padding:36px 24px 56px">
-<h1 style="font-size:30px;color:#1d1d1f;margin:0 0 8px">My Calabi</h1>
-<div id="signedout">
-<p style="color:#424245;font-size:16px;margin:0 0 20px">Sign in to see your orders and saved builds. No password — we email you a sign-in link.</p>
-<input id="em" type="email" placeholder="you@example.com" style="width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid #d2d2d7;border-radius:10px">
-<button id="sendlink" style="width:100%;background:#2f7df6;color:#fff;border:0;padding:13px;border-radius:999px;font-size:15px;font-weight:600;margin-top:12px;cursor:pointer">Email me a sign-in link</button>
-<p id="linksent" style="display:none;color:#1d7a3a;font-size:15px;margin-top:12px">Check your email — your sign-in link is on its way.</p>
-</div>
-<div id="signedin" style="display:none">
-<p style="color:#424245;font-size:16px;margin:0 0 4px">Signed in as <b id="who" style="color:#1d1d1f"></b></p>
-<button id="signout" style="background:none;border:0;color:#2f7df6;font-size:15px;padding:0;cursor:pointer">Sign out</button>
-<h2 style="font-size:21px;color:#1d1d1f;margin:28px 0 10px">Orders</h2>
-<div id="orders" style="color:#424245;font-size:15px">Loading…</div>
-<h2 style="font-size:21px;color:#1d1d1f;margin:28px 0 10px">Your Saves</h2>
-<div id="saves" style="color:#424245;font-size:15px">Loading…</div>
-<h2 style="font-size:21px;color:#1d1d1f;margin:28px 0 10px">Account</h2>
-<p style="color:#424245;font-size:15px;margin:0">Email: <span id="acctemail"></span></p>
-</div>
+<main>
+<div class="hero-logo">calabi.</div>
+<h1>Coming soon</h1>
+<p><a href="mailto:support@calabi.us">support@calabi.us</a></p>
 </main>
-<script>
-var SB='https://lnalpfhahufwhgpslcjs.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxuYWxwZmhhaHVmd2hncHNsY2pzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyOTk5NzQsImV4cCI6MjExMTg3NTk3NH0.BQVlAOQf09QfXj4kFR2-nOA6jnc5oWFfBMgsWxXtNcI';
-function sess(){try{return JSON.parse(localStorage.getItem('calabi-session')||'null')}catch(e){return null}}
-(function(){var h=location.hash;if(h.indexOf('access_token=')>-1){var p={};h.slice(1).split('&').forEach(function(kv){var a=kv.split('=');p[a[0]]=decodeURIComponent(a[1]||'')});if(p.access_token){fetch(SB+'/auth/v1/user',{headers:{'apikey':KEY,'Authorization':'Bearer '+p.access_token}}).then(function(r){return r.json()}).then(function(u){localStorage.setItem('calabi-session',JSON.stringify({token:p.access_token,email:u.email}));history.replaceState(null,'',location.pathname);render();});}}render();})();
-function render(){var s=sess();if(!s){document.getElementById('signedout').style.display='block';document.getElementById('signedin').style.display='none';return}
-document.getElementById('signedout').style.display='none';document.getElementById('signedin').style.display='block';
-document.getElementById('who').textContent=s.email;document.getElementById('acctemail').textContent=s.email;
-fetch(SB+'/rest/v1/calabi_preorders?select=*&order=created_at.desc',{headers:{'apikey':KEY,'Authorization':'Bearer '+s.token}}).then(function(r){return r.json()}).then(function(rows){
-var ord=rows.filter(function(r){return r.source==='checkout'}),sav=rows.filter(function(r){return r.source!=='checkout'});
-document.getElementById('orders').innerHTML=ord.length?ord.map(function(r){var b=r.build||{};return '<div style="border-top:1px solid #e5e5e7;padding:12px 0">Calabi Uno in '+(b.color||'White')+' — '+(b.face||'Classic')+'<br><span style="color:#6e6e73">Qty '+(r.qty||1)+' · Reserved '+new Date(r.created_at).toLocaleDateString()+' · Ships March 2027</span></div>'}).join(''):'No orders yet. <a href="/calabi/build/" style="color:#2f7df6">Build your Calabi Uno</a>.';
-document.getElementById('saves').innerHTML=sav.length?sav.map(function(r){var b=r.build||{};return '<div style="border-top:1px solid #e5e5e7;padding:12px 0">'+(b.color||'White')+' · '+(b.face||'Classic')+(b.name?' · "'+b.name+'"':'')+'<br><span style="color:#6e6e73">Saved '+new Date(r.created_at).toLocaleDateString()+'</span></div>'}).join(''):'No saved builds yet. <a href="/calabi/build/" style="color:#2f7df6">Build your Calabi Uno</a>.';
-}).catch(function(){document.getElementById('orders').textContent='Could not load. Try again in a moment.';});}
-document.getElementById('sendlink').addEventListener('click',function(){var em=document.getElementById('em').value.trim();
-if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){document.getElementById('em').style.borderColor='#d70015';return}
-fetch(SB+'/auth/v1/otp',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:em,create_user:true,options:{email_redirect_to:'https://calabi.us/mycalabi/'}})}).then(function(r){if(r.ok){document.getElementById('linksent').style.display='block';document.getElementById('sendlink').style.display='none';document.getElementById('em').style.display='none';}else{document.getElementById('em').style.borderColor='#d70015';}});});
-document.getElementById('signout').addEventListener('click',function(){localStorage.removeItem('calabi-session');render();});
-</script>
-<footer style="background:#f7f7f8;border-top:1px solid #e5e5e7;padding:36px 24px 28px">
-<div style="max-width:1024px;margin:0 auto;text-align:left">
-<div style="font-size:16px;font-weight:800;color:#2f7bff;margin-bottom:22px">calabi.</div>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px">
-<div><div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin-bottom:10px">SHOP</div>
-<a href="/calabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Calabi Uno</a>
-<div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin:20px 0 10px">HELP</div>
-<a href="/contact/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Support</a>
-<a href="/faq/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">FAQ</a>
-<a href="/returns/" style="display:block;font-size:13px;color:#424245;text-decoration:none">Returns &amp; warranty</a>
-</div>
-<div><div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin-bottom:10px">ABOUT US</div>
-<a href="/founders/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Founders</a>
-<a href="/mycalabi/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:20px">My Calabi</a>
-</div>
-<div><div style="font-size:12px;font-weight:700;letter-spacing:.06em;color:#1d1d1f;margin-bottom:10px">LEGAL</div>
-<a href="/terms/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Terms of Service</a>
-<a href="/privacy/" style="display:block;font-size:13px;color:#424245;text-decoration:none;margin-bottom:8px">Privacy Policy</a>
-<a href="/accessibility/" style="display:block;font-size:13px;color:#424245;text-decoration:none">Accessibility</a></div>
-</div>
-<div style="border-top:1px solid #e5e5e7;margin-top:26px;padding-top:16px;font-size:12px;color:#86868b">© 2026 Calabi. All rights reserved.</div>
-</div></footer>
-<div id="bagpanel" style="display:none;position:fixed;inset:0;background:#fbfbfd;z-index:999;overflow:auto;padding:28px 24px 40px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif">
-<button id="bagclose" aria-label="Close" style="position:absolute;top:18px;right:22px;background:none;border:0;font-size:26px;cursor:pointer;color:#1d1d1f">✕</button>
-<div id="bagbody"></div>
-<div style="margin-top:44px">
-<div style="font-size:17px;color:#86868b;margin-bottom:14px">My Profile</div>
-<a href="/mycalabi/" style="display:block;font-size:20px;font-weight:600;color:#1d1d1f;text-decoration:none;margin-bottom:18px">Orders</a>
-<a href="/mycalabi/" style="display:block;font-size:20px;font-weight:600;color:#1d1d1f;text-decoration:none;margin-bottom:18px">Your Saves</a>
-<a href="/mycalabi/" style="display:block;font-size:20px;font-weight:600;color:#1d1d1f;text-decoration:none;margin-bottom:18px">Account</a>
-<a href="/mycalabi/" style="display:block;font-size:20px;font-weight:600;color:#1d1d1f;text-decoration:none">Sign in</a>
-</div>
-</div>
-<script>
-(function(){var b=null;try{b=JSON.parse(localStorage.getItem('calabi-build'))}catch(e){}
-var qty=1;try{qty=+localStorage.getItem('calabi-qty')||1}catch(e){}
-var badge=document.getElementById('bagcount');
-if(b&&b.color){badge.style.display='block';badge.textContent=qty}
-function render(){var el=document.getElementById('bagbody');
-if(!b||!b.color){el.innerHTML='<h2 style="font-size:32px;color:#1d1d1f;margin:8px 0 18px">Your Bag is empty.</h2><a href="/calabi/build/" style="color:#0066cc;font-size:19px">Shop Now</a>';return}
-var nm=(b.name||'Calabi Uno');var img=CALABI_IMGS[(b.color||'White').toLowerCase()];
-el.innerHTML='<h2 style="font-size:32px;color:#1d1d1f;margin:8px 0 26px">Bag</h2><div style="display:flex;align-items:center;gap:18px;margin-bottom:30px"><img src="'+img+'" alt="" style="width:88px;height:88px;object-fit:cover;border-radius:12px"><div style="font-size:21px;font-weight:600;color:#1d1d1f">'+nm+' in '+(b.color||'White')+'</div></div><a href="/cart/" style="display:block;text-align:center;background:#0071e3;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-size:17px;font-weight:600">Review Bag</a>'}
-render();
-var p=document.getElementById('bagpanel');
-document.getElementById('bagbtn').addEventListener('click',function(){p.style.display='block'});
-document.getElementById('bagclose').addEventListener('click',function(){p.style.display='none'});
-})();
-</script>
-<script>document.getElementById('burger').addEventListener('click',function(){var m=document.getElementById('menu');var open=m.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');});</script>
 </body>
 </html>
